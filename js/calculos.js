@@ -1,404 +1,387 @@
+// Factores de emisión ajustados para Perú
+const FACTORES = {
+    electricidad: 0.18,
+    gas: 2.0,
+    agua: 0.35,
+    vehiculo: {
+        none: 0,
+        motorcycle: 0.06,
+        small: 0.12,
+        medium: 0.15,
+        large: 0.20,
+        diesel: 0.17
+    },
+    transportePublico: 0.05,
+    vuelo: 250,
+    dieta: {
+        'high-meat': 2500,
+        'medium-meat': 1900,
+        'low-meat': 1500,
+        'pescatarian': 1200,
+        'vegetarian': 1000,
+        'vegan': 800
+    },
+    ropa: {
+        low: 120,
+        medium: 350,
+        high: 600,
+        'very-high': 900
+    },
+    electronicos: {
+        low: 100,
+        medium: 250,
+        high: 450,
+        'very-high': 700
+    },
+    streaming: 55,
+    reciclaje: {
+        plastic: 180,
+        paper: 230,
+        glass: 80,
+        metal: 160,
+        electronics: 150,
+        textiles: 120,
+        compost: 200,
+        reusable: 90
+    }
+};
 
-        // Emission factors adjusted for Peru
-        const FACTORS = {
-            // Energy (Peru has ~50% hydroelectric, lower emissions than global average)
-            electricity: 0.18, // kg CO2 per kWh (Peru's grid mix)
-            gas: 2.0, // kg CO2 per m³
-            water: 0.35, // kg CO2 per m³ (treatment and distribution)
-            
-            // Transport (km -> kg CO2)
-            vehicle: {
-                none: 0,
-                motorcycle: 0.06,
-                small: 0.12,
-                medium: 0.15,
-                large: 0.20,
-                diesel: 0.17
-            },
-            publicTransport: 0.05, // per km estimated (buses in Lima)
-            flight: 250, // kg CO2 per flight (average)
-            
-            // Diet (annual kg CO2)
-            diet: {
-                'high-meat': 2500,
-                'medium-meat': 1900,
-                'low-meat': 1500,
-                'pescatarian': 1200,
-                'vegetarian': 1000,
-                'vegan': 800
-            },
-            
-            // Consumption
-            clothing: {
-                low: 120,
-                medium: 350,
-                high: 600,
-                'very-high': 900
-            },
-            electronics: {
-                low: 100,
-                medium: 250,
-                high: 450,
-                'very-high': 700
-            },
-            streaming: 55, // kg CO2 per year per hour daily
-            
-            // Recycling savings (annual kg CO2 saved)
-            recycling: {
-                plastic: 180,
-                paper: 230,
-                glass: 80,
-                metal: 160,
-                electronics: 150,
-                textiles: 120,
-                compost: 200,
-                reusable: 90
-            }
-        };
+const PROMEDIO_EMISIONES_PERU = 2000;
+const ABSORCION_ARBOL = 21;
+const DESCUENTOS_LOCAL = {
+    'low': 1.0,
+    'medium': 0.90,
+    'high': 0.80,
+    'very-high': 0.70
+};
 
-        function calculateCarbon() {
-            // Get all input values
-            const electricity = parseFloat(document.getElementById('electricity').value) || 0;
-            const gas = parseFloat(document.getElementById('gas').value) || 0;
-            const water = parseFloat(document.getElementById('water').value) || 0;
-            
-            const vehicleType = document.getElementById('vehicleType').value;
-            const carKm = parseFloat(document.getElementById('carKm').value) || 0;
-            const publicTransport = parseFloat(document.getElementById('publicTransport').value) || 0;
-            const flights = parseFloat(document.getElementById('flights').value) || 0;
-            
-            const diet = document.getElementById('diet').value;
-            const foodWaste = parseFloat(document.getElementById('foodWaste').value) || 0;
-            const localFood = document.getElementById('localFood').value;
-            
-            const clothing = document.getElementById('clothing').value;
-            const electronics = document.getElementById('electronics').value;
-            const streaming = parseFloat(document.getElementById('streaming').value) || 0;
-            
-            // Recycling
-            const recyclePlastic = document.getElementById('recyclePlastic').checked;
-            const recyclePaper = document.getElementById('recyclePaper').checked;
-            const recycleGlass = document.getElementById('recycleGlass').checked;
-            const recycleMetal = document.getElementById('recycleMetal').checked;
-            const recycleElectronics = document.getElementById('recycleElectronics').checked;
-            const recycleTextiles = document.getElementById('recycleTextiles').checked;
-            const compost = document.getElementById('compost').checked;
-            const reusable = document.getElementById('reusable').checked;
+// Funciones utilitarias
+const obtenerValorInput = (id, esCheckbox = false) => {
+    const elemento = document.getElementById(id);
+    return esCheckbox ? elemento.checked : (parseFloat(elemento.value) || 0);
+};
 
-            // Calculate emissions by category
-            
-            // 1. ENERGY
-            let energyEmissions = (electricity * FACTORS.electricity * 12) + 
-                                 (gas * FACTORS.gas * 12) + 
-                                 (water * FACTORS.water * 12);
-            
-            // 2. TRANSPORT
-            let transportEmissions = (carKm * FACTORS.vehicle[vehicleType] * 12) + 
-                                    (publicTransport * 20 * FACTORS.publicTransport * 52) + // 20km per day average
-                                    (flights * FACTORS.flight);
-            
-            // 3. FOOD
-            let foodEmissions = FACTORS.diet[diet];
-            
-            // Food waste penalty
-            foodEmissions += (foodEmissions * (foodWaste / 100));
-            
-            // Local food discount
-            const localDiscount = {
-                'low': 1.0,
-                'medium': 0.90,
-                'high': 0.80,
-                'very-high': 0.70
-            };
-            foodEmissions *= localDiscount[localFood];
-            
-            // 4. CONSUMPTION
-            let consumptionEmissions = FACTORS.clothing[clothing] + 
-                                      FACTORS.electronics[electronics] + 
-                                      (streaming * FACTORS.streaming);
-            
-            // 5. RECYCLING SAVINGS
-            let recyclingSavings = 0;
-            if (recyclePlastic) recyclingSavings += FACTORS.recycling.plastic;
-            if (recyclePaper) recyclingSavings += FACTORS.recycling.paper;
-            if (recycleGlass) recyclingSavings += FACTORS.recycling.glass;
-            if (recycleMetal) recyclingSavings += FACTORS.recycling.metal;
-            if (recycleElectronics) recyclingSavings += FACTORS.recycling.electronics;
-            if (recycleTextiles) recyclingSavings += FACTORS.recycling.textiles;
-            if (compost) recyclingSavings += FACTORS.recycling.compost;
-            if (reusable) recyclingSavings += FACTORS.recycling.reusable;
+const actualizarElemento = (id, valor) => {
+    document.getElementById(id).textContent = valor;
+};
 
-            // Total emissions before recycling
-            const totalBeforeRecycling = energyEmissions + transportEmissions + foodEmissions + consumptionEmissions;
-            
-            // Final total
-            const totalEmissions = Math.round(totalBeforeRecycling - recyclingSavings);
-            
-            // Round individual categories
-            energyEmissions = Math.round(energyEmissions);
-            transportEmissions = Math.round(transportEmissions);
-            foodEmissions = Math.round(foodEmissions);
-            consumptionEmissions = Math.round(consumptionEmissions);
-            recyclingSavings = Math.round(recyclingSavings);
+const actualizarBarra = (id, emisiones, porcentaje) => {
+    actualizarElemento(id, `${emisiones.toLocaleString()} kg`);
+    document.getElementById(`${id}Width`).style.width = `${porcentaje}%`;
+};
 
-            // Calculate percentages
-            const energyPercent = Math.round((energyEmissions / totalBeforeRecycling) * 100);
-            const transportPercent = Math.round((transportEmissions / totalBeforeRecycling) * 100);
-            const foodPercent = Math.round((foodEmissions / totalBeforeRecycling) * 100);
-            const consumptionPercent = Math.round((consumptionEmissions / totalBeforeRecycling) * 100);
+// Calcular emisiones por categoría
+const calcularEnergia = (electricidad, gas, agua) => {
+    return Math.round(
+        (electricidad * FACTORES.electricidad + 
+         gas * FACTORES.gas + 
+         agua * FACTORES.agua) * 12
+    );
+};
 
-            // Display results
-            document.getElementById('totalEmissions').textContent = totalEmissions.toLocaleString();
-            document.getElementById('energyEmissions').textContent = energyEmissions.toLocaleString();
-            document.getElementById('transportEmissions').textContent = transportEmissions.toLocaleString();
-            document.getElementById('foodEmissions').textContent = foodEmissions.toLocaleString();
-            document.getElementById('consumptionEmissions').textContent = consumptionEmissions.toLocaleString();
-            document.getElementById('recyclingSavings').textContent = recyclingSavings.toLocaleString();
+const calcularTransporte = (tipoVehiculo, kmAuto, transportePublico, vuelos) => {
+    return Math.round(
+        kmAuto * FACTORES.vehiculo[tipoVehiculo] * 12 +
+        transportePublico * 20 * FACTORES.transportePublico * 52 +
+        vuelos * FACTORES.vuelo
+    );
+};
 
-            // Display percentages
-            document.getElementById('energyPercent').textContent = energyPercent;
-            document.getElementById('transportPercent').textContent = transportPercent;
-            document.getElementById('foodPercent').textContent = foodPercent;
-            document.getElementById('consumptionPercent').textContent = consumptionPercent;
+const calcularAlimentos = (dieta, desperdicioComida, comidaLocal) => {
+    let emisiones = FACTORES.dieta[dieta];
+    emisiones *= (1 + desperdicioComida / 100);
+    emisiones *= DESCUENTOS_LOCAL[comidaLocal];
+    return Math.round(emisiones);
+};
 
-            // Update bar chart
-            document.getElementById('energyBar').textContent = energyEmissions.toLocaleString() + ' kg';
-            document.getElementById('transportBar').textContent = transportEmissions.toLocaleString() + ' kg';
-            document.getElementById('foodBar').textContent = foodEmissions.toLocaleString() + ' kg';
-            document.getElementById('consumptionBar').textContent = consumptionEmissions.toLocaleString() + ' kg';
+const calcularConsumo = (ropa, electronicos, streaming) => {
+    return Math.round(
+        FACTORES.ropa[ropa] +
+        FACTORES.electronicos[electronicos] +
+        streaming * FACTORES.streaming
+    );
+};
 
-            document.getElementById('energyBarWidth').style.width = energyPercent + '%';
-            document.getElementById('transportBarWidth').style.width = transportPercent + '%';
-            document.getElementById('foodBarWidth').style.width = foodPercent + '%';
-            document.getElementById('consumptionBarWidth').style.width = consumptionPercent + '%';
+const calcularAhorrosReciclaje = (datosReciclaje) => {
+    const materiales = ['plastic', 'paper', 'glass', 'metal', 'electronics', 'textiles', 'compost', 'reusable'];
+    return Math.round(
+        materiales.reduce((total, material) => 
+            total + (datosReciclaje[material] ? FACTORES.reciclaje[material] : 0), 0
+        )
+    );
+};
 
-            // Comparison with average Peruvian
-            const avgPeruEmissions = 2000; // kg CO2 per capita in Peru
-            let comparisonText = '';
-            if (totalEmissions < avgPeruEmissions * 0.7) {
-                comparisonText = '🌟 ¡Excelente! Estás muy por debajo del promedio peruano';
-            } else if (totalEmissions < avgPeruEmissions) {
-                comparisonText = '👍 Estás por debajo del promedio peruano';
-            } else if (totalEmissions < avgPeruEmissions * 1.3) {
-                comparisonText = '⚠️ Estás ligeramente por encima del promedio peruano';
-            } else {
-                comparisonText = '🔴 Tu huella es significativamente mayor al promedio peruano';
-            }
-            document.getElementById('comparison').textContent = comparisonText;
-
-            // Equivalence calculations
-            const treesNeeded = Math.round(totalEmissions / 21); // 1 tree absorbs ~21kg CO2/year
-            document.getElementById('equivalence').textContent = `${treesNeeded} árboles para absorber estas emisiones anuales`;
-
-            // Generate recommendations
-            generateRecommendations({
-                electricity, gas, water, vehicleType, carKm, publicTransport, flights,
-                diet, foodWaste, localFood, clothing, electronics, streaming,
-                recyclePlastic, recyclePaper, recycleGlass, recycleMetal, 
-                recycleElectronics, recycleTextiles, compost, reusable,
-                energyEmissions, transportEmissions, foodEmissions, consumptionEmissions
-            });
-
-            // Show results
-            document.getElementById('results').classList.remove('hidden');
-            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+// Función principal de cálculo
+function calculateCarbon() {
+    // Recolectar datos de entrada
+    const datos = {
+        electricidad: obtenerValorInput('electricity'),
+        gas: obtenerValorInput('gas'),
+        agua: obtenerValorInput('water'),
+        tipoVehiculo: document.getElementById('vehicleType').value,
+        kmAuto: obtenerValorInput('carKm'),
+        transportePublico: obtenerValorInput('publicTransport'),
+        vuelos: obtenerValorInput('flights'),
+        dieta: document.getElementById('diet').value,
+        desperdicioComida: obtenerValorInput('foodWaste'),
+        comidaLocal: document.getElementById('localFood').value,
+        ropa: document.getElementById('clothing').value,
+        electronicos: document.getElementById('electronics').value,
+        streaming: obtenerValorInput('streaming'),
+        reciclaje: {
+            plastic: obtenerValorInput('recyclePlastic', true),
+            paper: obtenerValorInput('recyclePaper', true),
+            glass: obtenerValorInput('recycleGlass', true),
+            metal: obtenerValorInput('recycleMetal', true),
+            electronics: obtenerValorInput('recycleElectronics', true),
+            textiles: obtenerValorInput('recycleTextiles', true),
+            compost: obtenerValorInput('compost', true),
+            reusable: obtenerValorInput('reusable', true)
         }
+    };
 
-        function generateRecommendations(data) {
-            const recommendations = [];
+    // Calcular emisiones
+    const emisiones = {
+        energia: calcularEnergia(datos.electricidad, datos.gas, datos.agua),
+        transporte: calcularTransporte(datos.tipoVehiculo, datos.kmAuto, datos.transportePublico, datos.vuelos),
+        alimentos: calcularAlimentos(datos.dieta, datos.desperdicioComida, datos.comidaLocal),
+        consumo: calcularConsumo(datos.ropa, datos.electronicos, datos.streaming)
+    };
 
-            // Energy recommendations
-            if (data.electricity > 350) {
-                recommendations.push({
-                    icon: '💡',
-                    title: 'Reduce tu consumo eléctrico',
-                    text: 'Tu consumo de electricidad es alto. Cambia a focos LED, desconecta aparatos en standby y usa electrodomésticos eficientes.',
-                    impact: 'Alto',
-                    color: 'yellow'
-                });
-            }
+    const ahorrosReciclaje = calcularAhorrosReciclaje(datos.reciclaje);
+    const totalAntesReciclaje = Object.values(emisiones).reduce((suma, val) => suma + val, 0);
+    const emisionesTotales = Math.max(0, totalAntesReciclaje - ahorrosReciclaje);
 
-            if (data.gas > 60) {
-                recommendations.push({
-                    icon: '🔥',
-                    title: 'Optimiza el uso de gas',
-                    text: 'Considera usar una cocina de inducción o solar. Mantén tu calentador en buen estado.',
-                    impact: 'Medio',
-                    color: 'orange'
-                });
-            }
+    // Calcular porcentajes
+    const porcentajes = Object.keys(emisiones).reduce((acc, clave) => {
+        acc[clave] = Math.round((emisiones[clave] / totalAntesReciclaje) * 100);
+        return acc;
+    }, {});
 
-            // Transport recommendations
-            if (data.vehicleType !== 'none' && data.carKm > 600) {
-                recommendations.push({
-                    icon: '🚲',
-                    title: 'Reduce el uso del vehículo',
-                    text: 'Intenta compartir auto, usar transporte público, bicicleta o caminar para distancias cortas. Considera un vehículo híbrido o eléctrico.',
-                    impact: 'Alto',
-                    color: 'blue'
-                });
-            }
+    // Actualizar interfaz de usuario
+    mostrarResultados(emisiones, ahorrosReciclaje, emisionesTotales, porcentajes);
+    mostrarComparacion(emisionesTotales);
+    mostrarEquivalencia(emisionesTotales);
+    generarRecomendaciones({ ...datos, emisiones, ahorrosReciclaje });
 
-            if (data.publicTransport < 3) {
-                recommendations.push({
-                    icon: '🚌',
-                    title: 'Usa más el transporte público',
-                    text: 'El Metropolitano y corredores complementarios tienen menor huella que vehículos privados.',
-                    impact: 'Medio',
-                    color: 'blue'
-                });
-            }
+    // Mostrar sección de resultados
+    const elementoResultados = document.getElementById('results');
+    elementoResultados.classList.remove('hidden');
+    elementoResultados.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
-            if (data.flights > 3) {
-                recommendations.push({
-                    icon: '✈️',
-                    title: 'Limita los vuelos',
-                    text: 'Los vuelos tienen un gran impacto. Considera videoconferencias o turismo local.',
-                    impact: 'Alto',
-                    color: 'blue'
-                });
-            }
+// Funciones de visualización
+const mostrarResultados = (emisiones, ahorros, total, porcentajes) => {
+    actualizarElemento('totalEmissions', total.toLocaleString());
+    actualizarElemento('energyEmissions', emisiones.energia.toLocaleString());
+    actualizarElemento('transportEmissions', emisiones.transporte.toLocaleString());
+    actualizarElemento('foodEmissions', emisiones.alimentos.toLocaleString());
+    actualizarElemento('consumptionEmissions', emisiones.consumo.toLocaleString());
+    actualizarElemento('recyclingSavings', ahorros.toLocaleString());
 
-            // Food recommendations
-            if (data.diet === 'high-meat') {
-                recommendations.push({
-                    icon: '🥗',
-                    title: 'Reduce el consumo de carne',
-                    text: 'La producción de carne genera muchas emisiones. Intenta tener días sin carne o reduce las porciones.',
-                    impact: 'Alto',
-                    color: 'red'
-                });
-            }
+    actualizarElemento('energyPercent', porcentajes.energia);
+    actualizarElemento('transportPercent', porcentajes.transporte);
+    actualizarElemento('foodPercent', porcentajes.alimentos);
+    actualizarElemento('consumptionPercent', porcentajes.consumo);
 
-            if (data.foodWaste > 15) {
-                recommendations.push({
-                    icon: '🗑️',
-                    title: 'Reduce el desperdicio de comida',
-                    text: 'Planifica tus compras, almacena correctamente y aprovecha sobras. El desperdicio de comida es responsable del 8% de emisiones globales.',
-                    impact: 'Medio',
-                    color: 'red'
-                });
-            }
+    actualizarBarra('energyBar', emisiones.energia, porcentajes.energia);
+    actualizarBarra('transportBar', emisiones.transporte, porcentajes.transporte);
+    actualizarBarra('foodBar', emisiones.alimentos, porcentajes.alimentos);
+    actualizarBarra('consumptionBar', emisiones.consumo, porcentajes.consumo);
+};
 
-            if (data.localFood === 'low') {
-                recommendations.push({
-                    icon: '🌽',
-                    title: 'Compra productos locales y de estación',
-                    text: 'Los productos locales reducen las emisiones del transporte. Visita mercados locales y bioferias.',
-                    impact: 'Medio',
-                    color: 'green'
-                });
-            }
+const mostrarComparacion = (total) => {
+    const proporcion = total / PROMEDIO_EMISIONES_PERU;
+    const comparaciones = [
+        [0.7, '🌟 ¡Excelente! Estás muy por debajo del promedio peruano'],
+        [1.0, '👍 Estás por debajo del promedio peruano'],
+        [1.3, '⚠️ Estás ligeramente por encima del promedio peruano'],
+        [Infinity, '🔴 Tu huella es significativamente mayor al promedio peruano']
+    ];
+    
+    const mensaje = comparaciones.find(([umbral]) => proporcion < umbral)[1];
+    actualizarElemento('comparison', mensaje);
+};
 
-            // Consumption recommendations
-            if (data.clothing === 'high' || data.clothing === 'very-high') {
-                recommendations.push({
-                    icon: '👕',
-                    title: 'Reduce la compra de ropa nueva',
-                    text: 'La moda rápida tiene gran impacto ambiental. Compra ropa de segunda mano, intercambia o repara la que tienes.',
-                    impact: 'Medio',
-                    color: 'purple'
-                });
-            }
+const mostrarEquivalencia = (total) => {
+    const arbolesNecesarios = Math.round(total / ABSORCION_ARBOL);
+    actualizarElemento('equivalence', `${arbolesNecesarios} árboles para absorber estas emisiones anuales`);
+};
 
-            if (data.electronics === 'high' || data.electronics === 'very-high') {
-                recommendations.push({
-                    icon: '📱',
-                    title: 'Alarga la vida de tus dispositivos',
-                    text: 'Repara en lugar de reemplazar. Compra productos reacondicionados cuando sea posible.',
-                    impact: 'Medio',
-                    color: 'purple'
-                });
-            }
+// Generación de recomendaciones
+function generarRecomendaciones(datos) {
+    const recomendaciones = [];
+    const { emisiones, reciclaje } = datos;
 
-            // Recycling recommendations
-            if (!data.recyclePlastic) {
-                recommendations.push({
-                    icon: '♻️',
-                    title: 'Empieza a reciclar plástico',
-                    text: 'Separar el plástico puede ahorrar hasta 180 kg de CO₂ al año. Busca puntos de reciclaje en tu distrito.',
-                    impact: 'Alto',
-                    color: 'teal'
-                });
-            }
+    // Recomendación prioritaria
+    const categorias = [
+        { nombre: 'energía', valor: emisiones.energia },
+        { nombre: 'transporte', valor: emisiones.transporte },
+        { nombre: 'alimentación', valor: emisiones.alimentos },
+        { nombre: 'consumo', valor: emisiones.consumo }
+    ].sort((a, b) => b.valor - a.valor);
 
-            if (!data.recyclePaper) {
-                recommendations.push({
-                    icon: '📄',
-                    title: 'Recicla papel y cartón',
-                    text: 'El reciclaje de papel ahorra energía y reduce 230 kg de CO₂ anuales. Es uno de los materiales más fáciles de reciclar.',
-                    impact: 'Alto',
-                    color: 'teal'
-                });
-            }
+    if (categorias[0].valor > 800) {
+        recomendaciones.push({
+            icono: '🎯',
+            titulo: `Prioridad: Reduce emisiones de ${categorias[0].nombre}`,
+            texto: `Esta categoría representa tu mayor impacto (${categorias[0].valor} kg CO₂/año). Enfócate aquí para resultados rápidos.`,
+            impacto: 'Crítico',
+            color: 'red'
+        });
+    }
 
-            if (!data.compost) {
-                recommendations.push({
-                    icon: '🌱',
-                    title: 'Comienza con el compostaje',
-                    text: 'Los residuos orgánicos en rellenos sanitarios generan metano. El compost reduce hasta 200 kg de CO₂ al año.',
-                    impact: 'Alto',
-                    color: 'green'
-                });
-            }
+    // Refuerzo positivo por reciclaje
+    const conteoReciclaje = Object.values(reciclaje).filter(Boolean).length;
+    if (conteoReciclaje >= 5) {
+        recomendaciones.push({
+            icono: '🌟',
+            titulo: '¡Excelente trabajo reciclando!',
+            texto: `Estás reciclando ${conteoReciclaje} tipos de materiales. Sigue así y motiva a otros a hacer lo mismo.`,
+            impacto: 'Positivo',
+            color: 'green'
+        });
+    }
 
-            if (!data.reusable) {
-                recommendations.push({
-                    icon: '🛍️',
-                    title: 'Usa bolsas y envases reutilizables',
-                    text: 'Evita plásticos de un solo uso. Lleva tu propia bolsa, botella y envases.',
-                    impact: 'Medio',
-                    color: 'teal'
-                });
-            }
+    // Recomendaciones específicas
+    agregarRecomendacionesEnergia(datos, recomendaciones);
+    agregarRecomendacionesTransporte(datos, recomendaciones);
+    agregarRecomendacionesAlimentos(datos, recomendaciones);
+    agregarRecomendacionesConsumo(datos, recomendaciones);
+    agregarRecomendacionesReciclaje(reciclaje, recomendaciones);
 
-            // Priority recommendations based on highest emissions
-            const categories = [
-                { name: 'energía', value: data.energyEmissions },
-                { name: 'transporte', value: data.transportEmissions },
-                { name: 'alimentación', value: data.foodEmissions },
-                { name: 'consumo', value: data.consumptionEmissions }
-            ];
-            
-            categories.sort((a, b) => b.value - a.value);
-            
-            if (categories[0].value > 800) {
-                recommendations.unshift({
-                    icon: '🎯',
-                    title: `Prioridad: Reduce emisiones de ${categories[0].name}`,
-                    text: `Esta categoría representa tu mayor impacto (${categories[0].value} kg CO₂/año). Enfócate aquí para resultados rápidos.`,
-                    impact: 'Crítico',
-                    color: 'red'
-                });
-            }
+    mostrarRecomendaciones(recomendaciones);
+}
 
-            // Positive reinforcement
-            const recyclingCount = [data.recyclePlastic, data.recyclePaper, data.recycleGlass, 
-                                   data.recycleMetal, data.recycleElectronics, data.recycleTextiles, 
-                                   data.compost, data.reusable].filter(Boolean).length;
-            
-            if (recyclingCount >= 5) {
-                recommendations.unshift({
-                    icon: '🌟',
-                    title: '¡Excelente trabajo reciclando!',
-                    text: `Estás reciclando ${recyclingCount} tipos de materiales. Sigue así y motiva a otros a hacer lo mismo.`,
-                    impact: 'Positivo',
-                    color: 'green'
-                });
-            }
+const agregarRecomendacionesEnergia = (datos, recs) => {
+    if (datos.electricidad > 350) {
+        recs.push({
+            icono: '💡',
+            titulo: 'Reduce tu consumo eléctrico',
+            texto: 'Tu consumo de electricidad es alto. Cambia a focos LED, desconecta aparatos en standby y usa electrodomésticos eficientes.',
+            impacto: 'Alto',
+            color: 'yellow'
+        });
+    }
+    if (datos.gas > 60) {
+        recs.push({
+            icono: '🔥',
+            titulo: 'Optimiza el uso de gas',
+            texto: 'Considera usar una cocina de inducción o solar. Mantén tu calentador en buen estado.',
+            impacto: 'Medio',
+            color: 'orange'
+        });
+    }
+};
 
-            // Display recommendations
-            const container = document.getElementById('recommendations');
-            container.innerHTML = recommendations.slice(0, 8).map(rec => `
-                <div class="flex items-start gap-4 p-5 bg-${rec.color}-50 rounded-lg border-l-4 border-${rec.color}-400">
-                    <span class="text-3xl flex-shrink-0">${rec.icon}</span>
-                    <div class="flex-1">
-                        <h4 class="font-semibold text-gray-800 mb-1">${rec.title}</h4>
-                        <p class="text-gray-700 text-sm">${rec.text}</p>
-                        <span class="inline-block mt-2 text-xs font-semibold px-3 py-1 bg-white rounded-full text-${rec.color}-700">
-                            Impacto: ${rec.impact}
-                        </span>
-                    </div>
-                </div>
-            `).join('');
+const agregarRecomendacionesTransporte = (datos, recs) => {
+    if (datos.tipoVehiculo !== 'none' && datos.kmAuto > 600) {
+        recs.push({
+            icono: '🚲',
+            titulo: 'Reduce el uso del vehículo',
+            texto: 'Intenta compartir auto, usar transporte público, bicicleta o caminar para distancias cortas.',
+            impacto: 'Alto',
+            color: 'blue'
+        });
+    }
+    if (datos.transportePublico < 3) {
+        recs.push({
+            icono: '🚌',
+            titulo: 'Usa más el transporte público',
+            texto: 'El Metropolitano y corredores complementarios tienen menor huella que vehículos privados.',
+            impacto: 'Medio',
+            color: 'blue'
+        });
+    }
+    if (datos.vuelos > 3) {
+        recs.push({
+            icono: '✈️',
+            titulo: 'Limita los vuelos',
+            texto: 'Los vuelos tienen un gran impacto. Considera videoconferencias o turismo local.',
+            impacto: 'Alto',
+            color: 'blue'
+        });
+    }
+};
+
+const agregarRecomendacionesAlimentos = (datos, recs) => {
+    if (datos.dieta === 'high-meat') {
+        recs.push({
+            icono: '🥗',
+            titulo: 'Reduce el consumo de carne',
+            texto: 'La producción de carne genera muchas emisiones. Intenta tener días sin carne o reduce las porciones.',
+            impacto: 'Alto',
+            color: 'red'
+        });
+    }
+    if (datos.desperdicioComida > 15) {
+        recs.push({
+            icono: '🗑️',
+            titulo: 'Reduce el desperdicio de comida',
+            texto: 'Planifica tus compras, almacena correctamente y aprovecha sobras.',
+            impacto: 'Medio',
+            color: 'red'
+        });
+    }
+    if (datos.comidaLocal === 'low') {
+        recs.push({
+            icono: '🌽',
+            titulo: 'Compra productos locales y de estación',
+            texto: 'Los productos locales reducen las emisiones del transporte. Visita mercados locales y bioferias.',
+            impacto: 'Medio',
+            color: 'green'
+        });
+    }
+};
+
+const agregarRecomendacionesConsumo = (datos, recs) => {
+    if (datos.ropa === 'high' || datos.ropa === 'very-high') {
+        recs.push({
+            icono: '👕',
+            titulo: 'Reduce la compra de ropa nueva',
+            texto: 'La moda rápida tiene gran impacto ambiental. Compra ropa de segunda mano o repara la que tienes.',
+            impacto: 'Medio',
+            color: 'purple'
+        });
+    }
+    if (datos.electronicos === 'high' || datos.electronicos === 'very-high') {
+        recs.push({
+            icono: '📱',
+            titulo: 'Alarga la vida de tus dispositivos',
+            texto: 'Repara en lugar de reemplazar. Compra productos reacondicionados cuando sea posible.',
+            impacto: 'Medio',
+            color: 'purple'
+        });
+    }
+};
+
+const agregarRecomendacionesReciclaje = (reciclaje, recs) => {
+    const recsReciclaje = [
+        ['plastic', '♻️', 'Empieza a reciclar plástico', 'Separar el plástico puede ahorrar hasta 180 kg de CO₂ al año.'],
+        ['paper', '📄', 'Recicla papel y cartón', 'El reciclaje de papel ahorra 230 kg de CO₂ anuales.'],
+        ['compost', '🌱', 'Comienza con el compostaje', 'El compost reduce hasta 200 kg de CO₂ al año.'],
+        ['reusable', '🛍️', 'Usa bolsas y envases reutilizables', 'Evita plásticos de un solo uso. Lleva tu propia bolsa y botella.']
+    ];
+
+    recsReciclaje.forEach(([clave, icono, titulo, texto]) => {
+        if (!reciclaje[clave]) {
+            recs.push({ icono, titulo, texto, impacto: 'Alto', color: 'teal' });
         }
+    });
+};
+
+const mostrarRecomendaciones = (recomendaciones) => {
+    const contenedor = document.getElementById('recommendations');
+    contenedor.innerHTML = recomendaciones.slice(0, 8).map(rec => `
+        <div class="flex items-start gap-4 p-5 bg-${rec.color}-50 rounded-lg border-l-4 border-${rec.color}-400">
+            <span class="text-3xl flex-shrink-0">${rec.icono}</span>
+            <div class="flex-1">
+                <h4 class="font-semibold text-gray-800 mb-1">${rec.titulo}</h4>
+                <p class="text-gray-700 text-sm">${rec.texto}</p>
+                <span class="inline-block mt-2 text-xs font-semibold px-3 py-1 bg-white rounded-full text-${rec.color}-700">
+                    Impacto: ${rec.impacto}
+                </span>
+            </div>
+        </div>
+    `).join('');
+};
