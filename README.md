@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Cal-Recycle Logo](assets/icono.png)
+![Cal-Recycle Logo](assets/readme.png)
 
 **Sistema web para monitorizar la huella de carbono y fomentar prácticas de reciclaje sostenibles**
 
