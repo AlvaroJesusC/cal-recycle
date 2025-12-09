@@ -1,50 +1,95 @@
 <!DOCTYPE html>
 <html lang="es">
+<!--
+  CALCULADORA DE HUELLA DE CARBONO
+  Herramienta que calcula las emisiones anuales de CO2 del usuario.
+  
+  Secciones del formulario:
+  1. Energía en el Hogar (electricidad, gas, agua)
+  2. Transporte (tipo de vehículo, km recorridos, vuelos)
+  3. Alimentación (tipo de dieta, desperdicio,  productos locales)
+  4. Consumo y Estilo de Vida (ropa, electrónicos, streaming)
+  5. Hábitos de Reciclaje (materiales que recicla, compost, reutilizables)
+  
+  Resultados:
+  - Total anual de emisiones de CO2
+  - Desglose por categoría con porcentajes
+  - Ahorros por hábitos ecológicos
+  - Gráficos visuales y recomendaciones personalizadas
+-->
+
 <head>
+    <!-- Configuración básica del documento -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora de Huella de Carbono - Ecol-Recycle</title>
+
+    <!-- Tailwind CSS framework para estilos -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Hojas de estilo personalizadas -->
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
+
 <body class="bg-gray-50">
-    <!-- Encabezado -->
+    <!--
+      BARRA DE NAVEGACIÓN
+      Se carga dinámicamente mediante navbar.js
+    -->
     <div id="navbar-container"></div>
 
-    <!-- Contenido Principal -->
+    <!-- Contenedor principal con padding top para evitar solapamiento con navbar fijo -->
     <main class="container mx-auto px-6 pt-24 pb-12">
-        <!-- Sección de Título -->
+        <!--
+          SECCIÓN DE TÍTULO Y DESCRIPCIÓN
+          Explica el propósito de la calculadora
+        -->
         <div class="text-center mb-12">
             <h2 class="text-4xl font-bold text-gray-800 mb-4">Calculadora de Huella de Carbono</h2>
-            <p class="text-gray-600 text-lg">Calcula tu impacto ambiental completo y descubre cómo reducir tus emisiones de CO₂.</p>
+            <p class="text-gray-600 text-lg">Calcula tu impacto ambiental completo y descubre cómo reducir tus emisiones
+                de CO₂.</p>
             <p class="text-sm text-gray-500 mt-2">Factores de emisión adaptados para Perú</p>
         </div>
 
-        <!-- Formulario de Calculadora -->
+        <!--
+          FORMULARIO DE CALCULADORA
+          Tarjeta blanca que contiene todas las secciones del formulario.
+          Organizado en 5 secciones principales.
+        -->
         <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg p-8 mb-8">
             <!-- Sección de Energía -->
             <section class="mb-8">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
-                        <span class="text-2xl">💡</span>
+                        <span class="text-2xl"><img src="svg/lightbulb.svg" width="28" height="28" alt="Energía"></span>
                     </div>
                     <h3 class="text-2xl font-semibold text-gray-800">Energía en el Hogar</h3>
                 </div>
-                
+
                 <div class="grid md:grid-cols-2 gap-6 ml-15">
                     <div>
-                        <label for="electricity" class="block text-gray-700 mb-2 font-medium">Consumo eléctrico mensual (kWh)</label>
-                        <input type="number" id="electricity" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400" placeholder="Ej: 300" value="0" min="0">
+                        <label for="electricity" class="block text-gray-700 mb-2 font-medium">Consumo eléctrico mensual
+                            (kWh)</label>
+                        <input type="number" id="electricity"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400"
+                            placeholder="Ej: 300" value="0" min="0">
                         <p class="text-xs text-gray-500 mt-1">Revisa tu recibo de luz</p>
                     </div>
                     <div>
-                        <label for="gas" class="block text-gray-700 mb-2 font-medium">Consumo de gas mensual (m³)</label>
-                        <input type="number" id="gas" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400" placeholder="Ej: 50" value="0" min="0">
+                        <label for="gas" class="block text-gray-700 mb-2 font-medium">Consumo de gas mensual
+                            (m³)</label>
+                        <input type="number" id="gas"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400"
+                            placeholder="Ej: 50" value="0" min="0">
                         <p class="text-xs text-gray-500 mt-1">Si usas balón, aproximadamente 15 m³/mes</p>
                     </div>
                     <div>
-                        <label for="water" class="block text-gray-700 mb-2 font-medium">Consumo de agua mensual (m³)</label>
-                        <input type="number" id="water" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400" placeholder="Ej: 15" value="0" min="0">
+                        <label for="water" class="block text-gray-700 mb-2 font-medium">Consumo de agua mensual
+                            (m³)</label>
+                        <input type="number" id="water"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400"
+                            placeholder="Ej: 15" value="0" min="0">
                         <p class="text-xs text-gray-500 mt-1">Revisa tu recibo de agua</p>
                     </div>
                 </div>
@@ -54,15 +99,17 @@
             <section class="mb-8 pt-8 border-t-2 border-gray-100">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                        <span class="text-2xl">🚗</span>
+                        <span class="text-2xl"><img src="svg/car.svg" width="28" height="28" alt="Transporte"></span>
                     </div>
                     <h3 class="text-2xl font-semibold text-gray-800">Transporte</h3>
                 </div>
-                
+
                 <div class="grid md:grid-cols-2 gap-6 ml-15">
                     <div>
-                        <label for="vehicleType" class="block text-gray-700 mb-2 font-medium">Tipo de vehículo principal</label>
-                        <select id="vehicleType" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400">
+                        <label for="vehicleType" class="block text-gray-700 mb-2 font-medium">Tipo de vehículo
+                            principal</label>
+                        <select id="vehicleType"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400">
                             <option value="none">No tengo vehículo</option>
                             <option value="motorcycle">Motocicleta</option>
                             <option value="small">Auto pequeño (hasta 1.4L)</option>
@@ -73,15 +120,22 @@
                     </div>
                     <div>
                         <label for="carKm" class="block text-gray-700 mb-2 font-medium">Km recorridos al mes</label>
-                        <input type="number" id="carKm" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400" placeholder="Ej: 500" value="0" min="0">
+                        <input type="number" id="carKm"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400"
+                            placeholder="Ej: 500" value="0" min="0">
                     </div>
                     <div>
-                        <label for="publicTransport" class="block text-gray-700 mb-2 font-medium">Uso de transporte público (días/semana)</label>
-                        <input type="number" id="publicTransport" min="0" max="7" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400" placeholder="Ej: 5" value="0">
+                        <label for="publicTransport" class="block text-gray-700 mb-2 font-medium">Uso de transporte
+                            público (días/semana)</label>
+                        <input type="number" id="publicTransport" min="0" max="7"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400"
+                            placeholder="Ej: 5" value="0">
                     </div>
                     <div>
                         <label for="flights" class="block text-gray-700 mb-2 font-medium">Vuelos al año</label>
-                        <input type="number" id="flights" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400" placeholder="Ej: 2" value="0" min="0">
+                        <input type="number" id="flights"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400"
+                            placeholder="Ej: 2" value="0" min="0">
                         <p class="text-xs text-gray-500 mt-1">Incluye viajes nacionales e internacionales</p>
                     </div>
                 </div>
@@ -91,15 +145,16 @@
             <section class="mb-8 pt-8 border-t-2 border-gray-100">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
-                        <span class="text-2xl">🍽️</span>
+                        <span class="text-2xl"><img src="svg/food.svg" width="28" height="28" alt="Alimentación"></span>
                     </div>
                     <h3 class="text-2xl font-semibold text-gray-800">Alimentación</h3>
                 </div>
-                
+
                 <div class="grid md:grid-cols-2 gap-6 ml-15">
                     <div>
                         <label for="diet" class="block text-gray-700 mb-2 font-medium">Tipo de dieta</label>
-                        <select id="diet" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400">
+                        <select id="diet"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400">
                             <option value="high-meat">Alto consumo de carne (diario)</option>
                             <option value="medium-meat">Consumo moderado de carne (3-4 veces/semana)</option>
                             <option value="low-meat">Bajo consumo de carne (1-2 veces/semana)</option>
@@ -109,13 +164,18 @@
                         </select>
                     </div>
                     <div>
-                        <label for="foodWaste" class="block text-gray-700 mb-2 font-medium">Comida desperdiciada (%)</label>
-                        <input type="number" id="foodWaste" min="0" max="100" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400" placeholder="Ej: 10" value="10">
+                        <label for="foodWaste" class="block text-gray-700 mb-2 font-medium">Comida desperdiciada
+                            (%)</label>
+                        <input type="number" id="foodWaste" min="0" max="100"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400"
+                            placeholder="Ej: 10" value="10">
                         <p class="text-xs text-gray-500 mt-1">Porcentaje aproximado de comida que se desecha</p>
                     </div>
                     <div>
-                        <label for="localFood" class="block text-gray-700 mb-2 font-medium">Compras de productos locales</label>
-                        <select id="localFood" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400">
+                        <label for="localFood" class="block text-gray-700 mb-2 font-medium">Compras de productos
+                            locales</label>
+                        <select id="localFood"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400">
                             <option value="low">Raramente (0-25%)</option>
                             <option value="medium">A veces (25-50%)</option>
                             <option value="high">Frecuentemente (50-75%)</option>
@@ -129,15 +189,17 @@
             <section class="mb-8 pt-8 border-t-2 border-gray-100">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                        <span class="text-2xl">🛍️</span>
+                        <span class="text-2xl"><img src="svg/shopping.svg" width="28" height="28" alt="Consumo"></span>
                     </div>
                     <h3 class="text-2xl font-semibold text-gray-800">Consumo y Estilo de Vida</h3>
                 </div>
-                
+
                 <div class="grid md:grid-cols-2 gap-6 ml-15">
                     <div>
-                        <label for="clothing" class="block text-gray-700 mb-2 font-medium">Compra de ropa nueva al año</label>
-                        <select id="clothing" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400">
+                        <label for="clothing" class="block text-gray-700 mb-2 font-medium">Compra de ropa nueva al
+                            año</label>
+                        <select id="clothing"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400">
                             <option value="low">Poco (0-5 prendas)</option>
                             <option value="medium">Moderado (6-15 prendas)</option>
                             <option value="high">Frecuente (16-30 prendas)</option>
@@ -145,8 +207,10 @@
                         </select>
                     </div>
                     <div>
-                        <label for="electronics" class="block text-gray-700 mb-2 font-medium">Compra de electrónicos</label>
-                        <select id="electronics" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400">
+                        <label for="electronics" class="block text-gray-700 mb-2 font-medium">Compra de
+                            electrónicos</label>
+                        <select id="electronics"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400">
                             <option value="low">Raramente (cada 3+ años)</option>
                             <option value="medium">Ocasionalmente (cada 2 años)</option>
                             <option value="high">Frecuentemente (cada año)</option>
@@ -154,8 +218,11 @@
                         </select>
                     </div>
                     <div>
-                        <label for="streaming" class="block text-gray-700 mb-2 font-medium">Servicios de streaming/internet</label>
-                        <input type="number" id="streaming" min="0" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400" placeholder="Horas diarias" value="0">
+                        <label for="streaming" class="block text-gray-700 mb-2 font-medium">Servicios de
+                            streaming/internet</label>
+                        <input type="number" id="streaming" min="0"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-teal-400"
+                            placeholder="Horas diarias" value="0">
                         <p class="text-xs text-gray-500 mt-1">Horas promedio de uso diario</p>
                     </div>
                 </div>
@@ -165,46 +232,54 @@
             <section class="mb-8 pt-8 border-t-2 border-gray-100">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center">
-                        <span class="text-2xl">♻️</span>
+                        <span class="text-2xl"><img src="svg/recycle.svg" width="28" height="28" alt="Reciclaje"></span>
                     </div>
                     <h3 class="text-2xl font-semibold text-gray-800">Hábitos de Reciclaje</h3>
                 </div>
-                
+
                 <div class="ml-15">
                     <p class="block text-gray-700 mb-4 font-medium">¿Qué materiales reciclas regularmente?</p>
                     <div class="grid md:grid-cols-2 gap-4">
-                        <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
+                        <label
+                            class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
                             <input type="checkbox" id="recyclePlastic" class="w-5 h-5 text-teal-500 rounded">
                             <span class="text-gray-700">Plástico</span>
                         </label>
-                        <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
+                        <label
+                            class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
                             <input type="checkbox" id="recyclePaper" class="w-5 h-5 text-teal-500 rounded">
                             <span class="text-gray-700">Papel y Cartón</span>
                         </label>
-                        <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
+                        <label
+                            class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
                             <input type="checkbox" id="recycleGlass" class="w-5 h-5 text-teal-500 rounded">
                             <span class="text-gray-700">Vidrio</span>
                         </label>
-                        <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
+                        <label
+                            class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
                             <input type="checkbox" id="recycleMetal" class="w-5 h-5 text-teal-500 rounded">
                             <span class="text-gray-700">Metal (latas, aluminio)</span>
                         </label>
-                        <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
+                        <label
+                            class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
                             <input type="checkbox" id="recycleElectronics" class="w-5 h-5 text-teal-500 rounded">
                             <span class="text-gray-700">Electrónicos</span>
                         </label>
-                        <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
+                        <label
+                            class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
                             <input type="checkbox" id="recycleTextiles" class="w-5 h-5 text-teal-500 rounded">
                             <span class="text-gray-700">Textiles (ropa usada)</span>
                         </label>
                     </div>
-                    
+
                     <div class="mt-6 space-y-4">
-                        <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
+                        <label
+                            class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
                             <input type="checkbox" id="compost" class="w-5 h-5 text-teal-500 rounded">
                             <span class="text-gray-700">Hago compost con residuos orgánicos</span>
                         </label>
-                        <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
+                        <label
+                            class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-teal-300 transition">
                             <input type="checkbox" id="reusable" class="w-5 h-5 text-teal-500 rounded">
                             <span class="text-gray-700">Uso bolsas reutilizables y evito plásticos de un solo uso</span>
                         </label>
@@ -214,7 +289,8 @@
 
             <!-- Botón de Calcular -->
             <div class="text-center mt-10">
-                <button type="button" onclick="calculateCarbon()" class="bg-teal-500 hover:bg-teal-600 text-white font-semibold px-12 py-4 rounded-lg text-lg transition shadow-md hover:shadow-lg">
+                <button type="button" onclick="calculateCarbon()"
+                    class="bg-teal-500 hover:bg-teal-600 text-white font-semibold px-12 py-4 rounded-lg text-lg transition shadow-md hover:shadow-lg">
                     Calcular mi Huella de Carbono
                 </button>
             </div>
@@ -233,7 +309,8 @@
                     <p class="text-sm opacity-90 mt-2">
                         <span id="comparison" class="font-semibold"></span>
                     </p>
-                    <p class="text-xs opacity-75 mt-3">Equivalente a <span id="equivalence" class="font-semibold">0</span></p>
+                    <p class="text-xs opacity-75 mt-3">Equivalente a <span id="equivalence"
+                            class="font-semibold">0</span></p>
                 </div>
             </div>
 
@@ -241,7 +318,7 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 <div class="bg-white rounded-xl shadow-md p-5">
                     <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mb-3">
-                        <span class="text-xl">💡</span>
+                        <span class="text-xl"><img src="svg/lightbulb.svg" width="24" height="24" alt="Energía"></span>
                     </div>
                     <h4 class="text-sm font-semibold text-gray-800 mb-1">Energía</h4>
                     <p class="text-2xl font-bold text-teal-600"><span id="energyEmissions">0</span> kg</p>
@@ -250,7 +327,7 @@
 
                 <div class="bg-white rounded-xl shadow-md p-5">
                     <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mb-3">
-                        <span class="text-xl">🚗</span>
+                        <span class="text-xl"><img src="svg/car.svg" width="24" height="24" alt="Transporte"></span>
                     </div>
                     <h4 class="text-sm font-semibold text-gray-800 mb-1">Transporte</h4>
                     <p class="text-2xl font-bold text-teal-600"><span id="transportEmissions">0</span> kg</p>
@@ -259,7 +336,7 @@
 
                 <div class="bg-white rounded-xl shadow-md p-5">
                     <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mb-3">
-                        <span class="text-xl">🍽️</span>
+                        <span class="text-xl"><img src="svg/food.svg" width="24" height="24" alt="Alimentación"></span>
                     </div>
                     <h4 class="text-sm font-semibold text-gray-800 mb-1">Alimentación</h4>
                     <p class="text-2xl font-bold text-teal-600"><span id="foodEmissions">0</span> kg</p>
@@ -268,7 +345,7 @@
 
                 <div class="bg-white rounded-xl shadow-md p-5">
                     <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mb-3">
-                        <span class="text-xl">🛍️</span>
+                        <span class="text-xl"><img src="svg/shopping.svg" width="24" height="24" alt="Consumo"></span>
                     </div>
                     <h4 class="text-sm font-semibold text-gray-800 mb-1">Consumo</h4>
                     <p class="text-2xl font-bold text-teal-600"><span id="consumptionEmissions">0</span> kg</p>
@@ -280,7 +357,9 @@
             <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-xl shadow-lg p-6 mb-8 text-white">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h4 class="text-lg font-semibold mb-1">🎉 ¡Ahorro por tus hábitos ecológicos!</h4>
+                        <h4 class="text-lg font-semibold mb-1"><img src="svg/celebration.svg" width="20" height="20"
+                                style="display: inline; vertical-align: middle; margin-right: 4px;" alt="">¡Ahorro por
+                            tus hábitos ecológicos!</h4>
                         <p class="text-sm opacity-90">Has evitado emitir:</p>
                     </div>
                     <div class="text-right">
@@ -292,7 +371,9 @@
 
             <!-- Gráfico de Barras -->
             <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
-                <h3 class="text-2xl font-bold text-gray-800 mb-6">📊 Distribución de tu Huella</h3>
+                <h3 class="text-2xl font-bold text-gray-800 mb-6"><img src="svg/chart.svg" width="24" height="24"
+                        style="display: inline; vertical-align: middle; margin-right: 6px;" alt="">Distribución de tu
+                    Huella</h3>
                 <div class="space-y-4">
                     <div>
                         <div class="flex justify-between mb-2">
@@ -300,7 +381,8 @@
                             <span class="text-gray-600" id="energyBar">0 kg</span>
                         </div>
                         <div class="w-full bg-gray-200 rounded-full h-3">
-                            <div id="energyBarWidth" class="bg-yellow-400 h-3 rounded-full transition-all" style="width: 0%"></div>
+                            <div id="energyBarWidth" class="bg-yellow-400 h-3 rounded-full transition-all"
+                                style="width: 0%"></div>
                         </div>
                     </div>
                     <div>
@@ -309,7 +391,8 @@
                             <span class="text-gray-600" id="transportBar">0 kg</span>
                         </div>
                         <div class="w-full bg-gray-200 rounded-full h-3">
-                            <div id="transportBarWidth" class="bg-blue-400 h-3 rounded-full transition-all" style="width: 0%"></div>
+                            <div id="transportBarWidth" class="bg-blue-400 h-3 rounded-full transition-all"
+                                style="width: 0%"></div>
                         </div>
                     </div>
                     <div>
@@ -318,7 +401,8 @@
                             <span class="text-gray-600" id="foodBar">0 kg</span>
                         </div>
                         <div class="w-full bg-gray-200 rounded-full h-3">
-                            <div id="foodBarWidth" class="bg-red-400 h-3 rounded-full transition-all" style="width: 0%"></div>
+                            <div id="foodBarWidth" class="bg-red-400 h-3 rounded-full transition-all" style="width: 0%">
+                            </div>
                         </div>
                     </div>
                     <div>
@@ -327,7 +411,8 @@
                             <span class="text-gray-600" id="consumptionBar">0 kg</span>
                         </div>
                         <div class="w-full bg-gray-200 rounded-full h-3">
-                            <div id="consumptionBarWidth" class="bg-purple-400 h-3 rounded-full transition-all" style="width: 0%"></div>
+                            <div id="consumptionBarWidth" class="bg-purple-400 h-3 rounded-full transition-all"
+                                style="width: 0%"></div>
                         </div>
                     </div>
                 </div>
@@ -335,7 +420,9 @@
 
             <!-- Recomendaciones -->
             <div class="bg-white rounded-2xl shadow-lg p-8">
-                <h3 class="text-2xl font-bold text-gray-800 mb-6">💚 Recomendaciones Personalizadas</h3>
+                <h3 class="text-2xl font-bold text-gray-800 mb-6"><img src="svg/heart.svg" width="24" height="24"
+                        style="display: inline; vertical-align: middle; margin-right: 6px;" alt="">Recomendaciones
+                    Personalizadas</h3>
                 <div id="recommendations" class="space-y-4"></div>
             </div>
         </div>
@@ -344,4 +431,5 @@
     <script src="js/navbar.js"></script>
     <script src="js/calculos.js"></script>
 </body>
+
 </html>

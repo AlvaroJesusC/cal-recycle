@@ -1,162 +1,274 @@
 /* Estilos específicos para reseñas */
-    .reviews-container {
-      margin-top: 70px;
-      padding: 4rem 5%;
-      background: #f8fafc;
-      min-height: calc(100vh - 120px);
-    }
+.reviews-container {
+  margin-top: 70px;
+  padding: 4rem 5%;
+  background: #f8fafc;
+  min-height: calc(100vh - 120px);
+}
 
-    .reviews-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
+/**
+ * ============================================
+ * ENCABEZADO DE RESEÑAS
+ * ============================================
+ * Título centrado con descripción
+ */
+.reviews-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
 
-    .reviews-header h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 1rem;
-    }
+.reviews-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
 
-    .reviews-header p {
-      color: #64748b;
-      font-size: 1.1rem;
-    }
+.reviews-header p {
+  color: #64748b;
+  font-size: 1.1rem;
+}
 
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+/**
+ * ============================================
+ * GRID DE RESEÑAS
+ * ============================================
+ * 2 columnas: reseñas (2fr) y formulario (1fr)
+ */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
-    .review-card {
-      background: white;
-      border-radius: 16px;
-      padding: 2rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-      transition: all 0.3s ease;
-    }
+/**
+ * ============================================
+ * TARJETA DE RESEÑA
+ * ============================================
+ * Fondo blanco con sombra y efecto hover
+ */
+.review-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
 
-    .review-card:hover {
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-      transform: translateY(-2px);
-    }
+.review-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
 
-    .review-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
+/**
+ * ============================================
+ * HEADER DE LA RESEÑA
+ * ============================================
+ * Avatar, nombre, fecha y botón eliminar
+ */
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
 
-    .review-avatar {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
+/* Avatar circular con gradiente teal */
+.review-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #00d4aa, #00a887);
+  color: white;
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
 
-    .review-info h4 {
-      font-weight: 600;
-      color: #1a1a1a;
-      margin-bottom: 0.25rem;
-    }
+/* Información del autor (nombre y fecha) */
+.review-info h4 {
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 0.25rem;
+}
 
-    .review-date {
-      color: #64748b;
-      font-size: 0.85rem;
-    }
+.review-date {
+  color: #64748b;
+  font-size: 0.85rem;
+}
 
-    .review-content {
-      color: #4a5568;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
+/**
+ * ============================================
+ * CONTENIDO DE LA RESEÑA
+ * ============================================
+ * Texto con espaciado y líneas
+ */
+.review-content {
+  color: #4a5568;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
 
-    .review-actions {
-      display: flex;
-      gap: 1.5rem;
-      color: #64748b;
-      font-size: 0.9rem;
-    }
+/**
+ * ============================================
+ * ACCIONES DE LA RESEÑA
+ * ============================================
+ * Elementos de interacción (likes, comentarios, etc)
+ */
+.review-actions {
+  display: flex;
+  gap: 1.5rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}
 
-    .review-actions span {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
+.review-actions span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
 
-    .review-form {
-      background: white;
-      border-radius: 16px;
-      padding: 2rem;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-      position: sticky;
-      top: 100px;
-      height: fit-content;
-    }
+/**
+ * ============================================
+ * BOTÓN ELIMINAR RESEÑA
+ * ============================================
+ * Botón flotante en esquina superior derecha con efecto hover
+ */
+.delete-review-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: transparent;
+  border: 2px solid #ef4444;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-    .review-form h3 {
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-      color: #1a1a1a;
-    }
+.delete-review-btn:hover {
+  opacity: 1;
+  background: rgba(239, 68, 68, 0.1);
+  transform: scale(1.1);
+  border-color: #dc2626;
+}
 
-    .form-group {
-      margin-bottom: 1.5rem;
-    }
+.delete-review-btn svg {
+  display: block;
+}
 
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.875rem;
-      border: 2px solid #e2e8f0;
-      border-radius: 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      transition: all 0.3s ease;
-    }
+/**
+ * ============================================
+ * FORMULARIO DE RESEÑA
+ * ============================================
+ * Formulario sticky en lateral derecho
+ */
+.review-form {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
 
-    .form-group input:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: #00d4aa;
-    }
+.review-form h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #1a1a1a;
+}
 
-    .form-group textarea {
-      resize: vertical;
-      min-height: 120px;
-    }
+/**
+ * ============================================
+ * GRUPO DE FORMULARIO
+ * ============================================
+ * Inputs y textareas con estilos mejorados
+ */
+.form-group {
+  margin-bottom: 1.5rem;
+}
 
-    .submit-btn {
-      width: 100%;
-      padding: 1rem;
-      background: linear-gradient(135deg, #00d4aa, #00a887);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.875rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
 
-    .submit-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(0, 212, 170, 0.3);
-    }
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #00d4aa;
+}
 
-    @media (max-width: 768px) {
-      .reviews-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .review-form {
-        position: relative;
-        top: 0;
-      }
-    }
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/**
+ * ============================================
+ * BOTÓN ENVIAR RESEÑA
+ * ============================================
+ * Botón con gradiente teal y efecto hover
+ */
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #00d4aa, #00a887);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 212, 170, 0.3);
+}
+
+/**
+ * ============================================
+ * RESPONSIVE - TABLET (768px)
+ * ============================================
+ * Ajustes para pantallas medianas
+ */
+@media (max-width: 768px) {
+  .reviews-container { margin-top: 60px; padding: 2rem 4%; }
+  .reviews-header h1 { font-size: 1.8rem; }
+  .reviews-header p { font-size: 1rem; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .review-card { padding: 1.5rem; margin-bottom: 1rem; }
+  .review-header { padding-right: 3rem; }
+  .review-avatar { width: 40px; height: 40px; font-size: 1rem; }
+  .review-info h4 { font-size: 0.95rem; }
+  .review-date { font-size: 0.75rem; }
+  .review-content { font-size: 0.9rem; }
+  .delete-review-btn { padding: 0.3rem; top: 0.5rem; right: 0.5rem; border-width: 1.5px; }
+  .delete-review-btn svg { width: 18px; height: 18px; }
+  .review-form { position: relative; top: 0; padding: 1.5rem; }
+  .review-form h3 { font-size: 1.1rem; }
+  .form-group textarea { min-height: 100px; }
+  .submit-btn { padding: 0.875rem; font-size: 0.95rem; }
+}

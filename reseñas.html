@@ -1,99 +1,100 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reseñas - Cal-Recycle</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  PÁGINA DE RESEÑAS DE USUARIOS
+  Sistema donde los usuarios pueden leer y publicar reseñas sobre la plataforma.
   
-  <!-- Estilos -->
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/reseñas.css">
+  Funcionalidades:
+  - Lista de reseñas de todos los usuarios (cargadas dinámicamente con JavaScript)
+  - Formulario para añadir nueva reseña (requiere autenticación)
+  - Eliminación de reseñas propias
+-->
+
+<head>
+  <!-- Configuración básica del documento -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reseñas - Cal-Recycle</title>
+
+  <!-- Fuentes de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Hojas de estilo CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/reseñas.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- SweetAlert2 para alertas y confirmaciones -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 </head>
+
 <body>
-  <!-- Navbar se carga automáticamente -->
+  <!--
+    BARRA DE NAVEGACIÓN
+    Se carga dinámicamente mediante navbar.js
+  -->
   <div id="navbar-container"></div>
 
+  <!-- Contenedor principal de reseñas -->
   <div class="reviews-container">
+    <!--
+      ENCABEZADO DE PÁGINA
+      Título y descripción del sistema de reseñas
+    -->
     <div class="reviews-header">
       <h1>Reseñas de Cal-Recycle</h1>
       <p>Lee las experiencias de otros usuarios y comparte la tuya.</p>
     </div>
 
+    <!--
+      GRID DE RESEÑAS
+      Contiene dos secciones principales:
+      1. Lista de reseñas existentes (generada dinámicamente)
+      2. Formulario para añadir nueva reseña
+    -->
     <div class="reviews-grid">
-      <!-- Lista de reseñas -->
-      <div class="reviews-list">
-        <div class="review-card">
-          <div class="review-header">
-            <img src="assets/perfil.png" alt="Sofía" class="review-avatar">
-            <div class="review-info">
-              <h4>Sofía Ramírez</h4>
-              <span class="review-date">15 de mayo de 2024</span>
-            </div>
-          </div>
-          <p class="review-content">
-            Cal-Recycle ha transformado mi forma de reciclar. Encuentro puntos cercanos fácilmente y la comunidad es muy activa. ¡Recomendado!
-          </p>
-          <div class="review-actions">
-            <span>👍 12</span>
-            <span>💬 2</span>
-          </div>
-        </div>
 
-        <div class="review-card">
-          <div class="review-header">
-            <img src="assets/perfil.png" alt="Carlos" class="review-avatar">
-            <div class="review-info">
-              <h4>Carlos Mendoza</h4>
-              <span class="review-date">20 de abril de 2024</span>
-            </div>
-          </div>
-          <p class="review-content">
-            La aplicación es útil, aunque a veces la información no está completamente actualizada. Sería genial tener más opciones de reciclaje.
-          </p>
-          <div class="review-actions">
-            <span>👍 8</span>
-            <span>💬 1</span>
-          </div>
-        </div>
+      <!--
+        LISTA DE RESEÑAS
+        Este contenedor se llena dinámicamente con JavaScript (resenas.js)
+        que hace petición a la API para obtener las reseñas desde la base de datos.
+        Cada reseña muestra: nombre del autor, fecha y contenido.
+      -->
+      <div class="reviews-list" id="lista-resenas"></div>
 
-        <div class="review-card">
-          <div class="review-header">
-            <img src="assets/perfil.png" alt="Ana" class="review-avatar">
-            <div class="review-info">
-              <h4>Ana Torres</h4>
-              <span class="review-date">5 de marzo de 2024</span>
-            </div>
-          </div>
-          <p class="review-content">
-            Cal-Recycle es una buena idea, pero la interfaz podría ser más intuitiva. A veces me cuesta encontrar lo que busco.
-          </p>
-          <div class="review-actions">
-            <span>👍 5</span>
-            <span>💬 3</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Formulario -->
+      <!--
+        FORMULARIO PARA NUEVA RESEÑA
+        Permite a usuarios autenticados publicar una reseña.
+        Requiere iniciar sesión para poder enviar.
+      -->
       <div class="review-form">
-        <h3>Añadir una Reseña</h3>
-        <form>
+        <h3>Añadir una reseña</h3>
+
+        <form id="form-resena">
           <div class="form-group">
-            <input type="text" placeholder="Tu nombre" required>
+            <!-- Campo de texto para el contenido de la reseña -->
+            <textarea id="contenido-resena" placeholder="Comparte tu experiencia..." required></textarea>
           </div>
-          <div class="form-group">
-            <textarea placeholder="Comparte tu experiencia..." required></textarea>
-          </div>
-          <button type="submit" class="submit-btn">Enviar Reseña</button>
+
+          <!-- Botón de envío del formulario -->
+          <button type="submit" class="submit-btn">Enviar reseña</button>
         </form>
       </div>
+
     </div>
   </div>
 
-  <!-- Scripts -->
+  <!--
+    SCRIPTS
+    - navbar.js: Carga la barra de navegación
+    - resenas.js: Maneja la carga, creación y eliminación de reseñas
+  -->
   <script src="js/navbar.js"></script>
+  <script src="js/resenas.js"></script>
+
 </body>
+
 </html>

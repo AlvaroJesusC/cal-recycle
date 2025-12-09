@@ -1,4 +1,10 @@
 /* Estilos específicos para categorías */
+    /**
+     * ============================================
+     * CONTENEDOR PRINCIPAL DE CATEGORÍAS
+     * ============================================
+     * Fondo gris claro con altura mínima de pantalla
+     */
     .categories-container {
       margin-top: 70px;
       padding: 4rem 5%;
@@ -6,6 +12,12 @@
       min-height: calc(100vh - 70px);
     }
 
+    /**
+     * ============================================
+     * ENCABEZADO DE CATEGORÍAS
+     * ============================================
+     * Título centrado con descripción
+     */
     .categories-header {
       text-align: center;
       margin-bottom: 4rem;
@@ -25,6 +37,13 @@
       margin: 0 auto;
     }
 
+    /**
+     * ============================================
+     * GRID DE CATEGORÍAS
+     * ============================================
+     * Grid responsivo con 3+ columnas automáticas
+     * mínimo 320px por tarjeta
+     */
     .categories-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -33,6 +52,12 @@
       margin: 0 auto;
     }
 
+    /**
+     * ============================================
+     * TARJETA DE CATEGORÍA
+     * ============================================
+     * Fondo blanco con sombra suave y efecto hover
+     */
     .category-card {
       background: white;
       border-radius: 20px;
@@ -47,6 +72,13 @@
       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
     }
 
+    /**
+     * ============================================
+     * ICONO DE CATEGORÍA
+     * ============================================
+     * Cuadrado redondeado con gradiente teal
+     * Se escala al hacer hover
+     */
     .category-icon {
       width: 70px;
       height: 70px;
@@ -60,11 +92,18 @@
       transition: all 0.3s ease;
     }
 
+    /* Efecto hover: cambiar gradiente y aumentar tamaño */
     .category-card:hover .category-icon {
       transform: scale(1.1);
       background: linear-gradient(135deg, #00d4aa, #00a887);
     }
 
+    /**
+     * ============================================
+     * TÍTULO DE CATEGORÍA
+     * ============================================
+     * Texto grande y oscuro
+     */
     .category-card h3 {
       font-size: 1.5rem;
       font-weight: 600;
@@ -72,13 +111,24 @@
       margin-bottom: 0.75rem;
     }
 
+    /**
+     * ============================================
+     * DESCRIPCIÓN DE CATEGORÍA
+     * ============================================
+     * Texto gris con buena legibilidad
+     */
     .category-card p {
       color: #64748b;
       line-height: 1.6;
       font-size: 0.95rem;
     }
 
-    /* Footer */
+    /**
+     * ============================================
+     * FOOTER DE CATEGORÍAS
+     * ============================================
+     * Texto centrado con información adicional
+     */
     .categories-footer {
       text-align: center;
       padding: 3rem 5% 2rem;
@@ -86,21 +136,18 @@
       font-size: 0.9rem;
     }
 
+    /**
+     * ============================================
+     * RESPONSIVE - TABLET Y MÓVIL (768px)
+     * ============================================
+     * Ajustes para pantallas medianas y pequeñas
+     */
     @media (max-width: 768px) {
-      .categories-container {
-        padding: 2rem 5%;
-      }
-
-      .categories-header h1 {
-        font-size: 2rem;
-      }
-
-      .categories-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-
-      .category-card {
-        padding: 2rem;
-      }
+      .categories-container { padding: 2rem 5%; }
+      .categories-header h1 { font-size: 2rem; }
+      .categories-header p { font-size: 1rem; }
+      .categories-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .category-card { padding: 2rem; }
+      .category-icon { width: 60px; height: 60px; font-size: 1.5rem; }
+      .category-card h3 { font-size: 1.3rem; }
     }

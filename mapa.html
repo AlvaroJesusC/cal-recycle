@@ -1,113 +1,285 @@
 <!DOCTYPE html>
 <html lang="es">
+<!--
+  PÁGINA DE MAPA INTERACTIVO
+  Muestra un mapa de Google Maps con puntos ecológicos de la ciudad.
+  
+  Componentes principales:
+  - Sidebar con lista de puntos y filtros por categoría/distrito
+  - Mapa de Google Maps embebido en iframe
+  - Modal para agregar nuevos puntos (requiere autenticación)
+  - Modal para editar puntos existentes (solo propios)
+  
+  Funcionalidades:
+  - Visualización de punto s con iconos por categoría
+  - Filtrado dinámico por categoría y/o distrito
+  - CRUD de puntos ecológicos integrado con API
+-->
+
 <head>
+  <!-- Configuración básica del documento -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mapa - Cal-Recycle</title>
+
+  <!-- Fuentes de Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Hojas de estilo CSS -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/mapa.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mapaResponsive.css">
 
+  <!-- SweetAlert2 para alertas y confirmaciones -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 </head>
+
 <body>
-  <!-- Navbar (se carga automáticamente) -->
+  <!--
+    BARRA DE NAVEGACIÓN
+    Se carga dinámicamente mediante navbar.js
+  -->
   <div id="navbar-container"></div>
 
+  <!--
+    CONTENEDOR PRINCIPAL DE LA PÁGINA DEL MAPA
+    Estructura de dos columnas: sidebar (izquierda) y mapa (derecha)
+  -->
   <div class="map-page">
-    <!-- Sidebar de filtros -->
-    <div class="sidebar">
-      <h5>Filtros de búsqueda</h5>
-      
-      <div class="filter-group">
-        <label for="categoria">Categoría</label>
-        <select id="categoria">
-          <option>Todas las categorías</option>
-          <option>♻️ Reciclaje general</option>
-          <option>🗑️ Puntos limpios</option>
-          <option>🌱 Compostaje</option>
-          <option>🔋 Pilas y baterías</option>
-          <option>📱 Electrónicos</option>
-          <option>🧴 Plásticos</option>
-        </select>
+
+    <!--
+      SIDEBAR - PANEL LATERAL IZQUIERDO
+      Contiene:
+      - Header con botón "Agregar punto"
+      - Filtros por categoría y distrito
+      - Contador de resultados
+      - Lista de tarjetas de puntos ecológicos
+    -->
+    <div class="sidebar-nueva">
+      <!--
+        Header del sidebar
+        Muestra título y botón para abrir modal de agregar punto
+      -->
+      <div class="sidebar-header">
+        <h2>Puntos Ecológicos</h2>
+        <!--  Botón que abre el modal de agregar nuevo punto -->
+        <button id="btnAgregarMini" class="btn-add-mini">+ Agregar</button>
       </div>
-      
-      <div class="filter-group">
-        <label for="distrito">Distrito</label>
-        <select id="distrito">
-          <option>Todos los distritos</option>
-          <option>Miraflores</option>
-          <option>San Isidro</option>
-          <option>Surco</option>
-          <option>Barranco</option>
-          <option>San Borja</option>
-          <option>La Molina</option>
-          <option>Jesús María</option>
-        </select>
+
+      <!--
+        FILTROS COMPACTOS
+        Permite filtrar puntos por categoría y/o distrito.
+        El botón de búsqueda ejecuta el filtrado por ambos criterios.
+      -->
+      <div class="filtros-compactos">
+        <div class="filter-row">
+          <!-- Select de categoría -->
+          <select id="categoria" class="filter-select">
+            <option value="">Todas las categorías</option>
+            <option>Plástico</option>
+            <option>Papel</option>
+            <option>Vidrio</option>
+            <option>Pilas</option>
+            <option>Electrónicos</option>
+            <option>Compost</option>
+            <option>Aceite</option>
+            <option>Metal</option>
+            <option>Ropa</option>
+            <option>Otros</option>
+          </select>
+
+          <!-- Select de distrito -->
+          <select id="distrito" class="filter-select">
+            <option value="">Todos los distritos</option>
+            <option>Ate</option>
+            <option>San Isidro</option>
+            <option>Surco</option>
+            <option>Barranco</option>
+            <option>San Borja</option>
+            <option>La Molina</option>
+            <option>Jesús María</option>
+            <option>Pueblo Libre</option>
+            <option>Magdalena</option>
+            <option>Lince</option>
+          </select>
+
+          <!-- Botón de búsqueda/filtrado -->
+          <button id="filtrarBtn" class="btn-filtrar"><img src="svg/search.svg" alt="Buscar" width="20" height="20"
+              style="vertical-align: middle;"></button>
+        </div>
       </div>
-      
-      <button class="filter-btn">🔍 Buscar puntos cercanos</button>
-      
-      <div class="stats-box">
-        <h6>Puntos encontrados</h6>
-        <p>00 lugares</p>
+
+      <!--
+        CONTADOR DE RESULTADOS
+        Muestra cuántos puntos coinciden con los filtros actuales
+      -->
+      <div class="contador-mini" id="contador">0 lugares</div>
+
+      <!--
+        LISTA DE TARJETAS DE PUNTOS
+        Contenedor que se llena dinámicamente con JavaScript (mapa.js)
+        Cada tarjeta muestra: nombre, categoría, distrito, dirección y botones de acción
+      -->
+      <div class="lista-tarjetas" id="puntos-lista">
+        <!-- Las tarjetas se generan aquí con JavaScript -->
       </div>
     </div>
 
-    <!-- Mapa -->
-    <div class="map-container">
-      <iframe 
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.879198543823!2d-77.029!3d-12.119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c82e74e76a11%3A0x28e8d22e6fbcdf7b!2sMiraflores%2C%20Per%C3%BA!5e0!3m2!1ses!2spe!4v1697501800000!5m2!1ses!2spe" 
-        allowfullscreen 
-        loading="lazy">
+    <!--
+      MAPA DE GOOGLE MAPS
+      Iframe embebido que muestra el mapa de la ciudad.
+      Inicialmente centrado en Miraflores, Perú.
+    -->
+    <div class="map-container-nueva">
+      <iframe id="mapaIframe"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.879198543823!2d-77.029!3d-12.119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c82e74e76a11%3A0x28e8d22e6fbcdf7b!2sMiraflores%2C%20Per%C3%BA!5e0!3m2!1ses!2spe!4v1697501800000!5m2!1ses!2spe"
+        allowfullscreen loading="lazy">
       </iframe>
-      <button class="add-point-btn" id="openModalBtn">
-        <span>➕</span>
-        <span>Agregar punto ecológico</span>
-      </button>
     </div>
   </div>
 
-  <!-- MODAL -->
+  <!--
+    MODAL PARA AGREGAR NUEVO PUNTO
+    Formulario modal que se muestra al hacer clic en "+ Agregar".
+    Requiere autenticación para poder agregar puntos.
+    Campos: nombre, categoría, dirección, distrito, horario, descripción
+  -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal-content">
+      <!-- Header del modal con botón de cierre -->
       <div class="modal-header">
         <h2>Agregar Punto Ecológico</h2>
         <button class="close-modal" id="closeModalBtn">&times;</button>
       </div>
 
+      <!--
+        FORMULARIO DE AGREGAR PUNTO
+        Todos los campos con asterisco (*) son obligatorios
+      -->
       <form id="addPointForm">
+        <!-- Campo: Nombre del lugar (obligatorio) -->
         <div class="form-group">
           <label for="nombre">Nombre del lugar *</label>
           <input type="text" id="nombre" placeholder="Ej: Centro de Reciclaje Miraflores" required>
         </div>
 
+        <!-- Campo: Categoría (obligatorio) -->
         <div class="form-group">
           <label for="categoriaModal">Categoría *</label>
           <select id="categoriaModal" required>
             <option value="">Selecciona una categoría</option>
-            <option>♻️ Reciclaje general</option>
-            <option>🗑️ Punto limpio</option>
-            <option>🌱 Compostaje</option>
-            <option>🔋 Pilas y baterías</option>
-            <option>📱 Electrónicos</option>
-            <option>🧴 Plásticos</option>
-            <option>📄 Papel y cartón</option>
-            <option>🍾 Vidrio</option>
+            <option>Plástico</option>
+            <option>Papel</option>
+            <option>Vidrio</option>
+            <option>Pilas</option>
+            <option>Electrónicos</option>
+            <option>Compost</option>
+            <option>Aceite</option>
+            <option>Metal</option>
+            <option>Ropa</option>
+            <option>Otros</option>
           </select>
         </div>
 
+        <!-- Campo: Dirección (obligatorio) -->
         <div class="form-group">
           <label for="direccion">Dirección *</label>
-          <input type="text" id="direccion" placeholder="Av. Larco 123, Miraflores" required>
+          <input type="text" id="direccion" placeholder="Av. Larco 123" required>
         </div>
 
+        <!-- Campo: Distrito (obligatorio) -->
         <div class="form-group">
           <label for="distritoModal">Distrito *</label>
           <select id="distritoModal" required>
             <option value="">Selecciona un distrito</option>
-            <option>Miraflores</option>
+            <option>Ate</option>
+            <option>San Isidro</option>
+            <option>Surco</option>
+            <option>Barranco</option>
+            <option>San Borja</option>
+            <option>La Molina</option>
+            <option>Jesús María</option>
+            <option>Pueblo Libre</option>
+            <option>Magdalena</option>
+            <option>Lince</option>
+          </select>
+        </div>
+
+        <!-- Campo: Horario de atención (opcional) -->
+        <div class="form-group">
+          <label for="horario">Horario de atención</label>
+          <input type="text" id="horario" placeholder="Ej: Lun-Vie 8:00-18:00">
+        </div>
+
+        <!-- Campo: Descripción (opcional) -->
+        <div class="form-group">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" placeholder="Describe qué materiales reciben..."></textarea>
+        </div>
+
+        <!-- Botones de acción del formulario -->
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" id="cancelBtn">Cancelar</button>
+          <button type="submit" class="btn-submit">Agregar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!--
+    MODAL PARA EDITAR PUNTO EXISTENTE
+    Similar al modal de agregar, pero pre-llena los campos con datos del punto seleccionado.
+    Solo el usuario que creó el punto puede editarlo (verificado en API).
+  -->
+  <div class="modal-overlay" id="modalEditarOverlay">
+    <div class="modal-content">
+      <!-- Header con botón de cierre -->
+      <div class="modal-header">
+        <h2>Editar Punto</h2>
+        <button class="close-modal" id="closeEditarBtn">&times;</button>
+      </div>
+
+      <!--
+        FORMULARIO DE EDICIÓN
+        Campo oculto 'editId' almacena el ID del punto a editar
+      -->
+      <form id="editPointForm">
+        <!-- Campo oculto con el ID del punto -->
+        <input type="hidden" id="editId">
+
+        <!-- Campos editables (misma estructura que formulario de agregar) -->
+        <div class="form-group">
+          <label for="editNombre">Nombre del lugar *</label>
+          <input type="text" id="editNombre" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editCategoria">Categoría *</label>
+          <select id="editCategoria" required>
+            <option>Plástico</option>
+            <option>Papel</option>
+            <option>Vidrio</option>
+            <option>Pilas</option>
+            <option>Electrónicos</option>
+            <option>Compost</option>
+            <option>Aceite</option>
+            <option>Metal</option>
+            <option>Ropa</option>
+            <option>Otros</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="editDireccion">Dirección *</label>
+          <input type="text" id="editDireccion" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editDistrito">Distrito *</label>
+          <select id="editDistrito" required>
+            <option>Ate</option>
             <option>San Isidro</option>
             <option>Surco</option>
             <option>Barranco</option>
@@ -121,28 +293,33 @@
         </div>
 
         <div class="form-group">
-          <label for="horario">Horario de atención</label>
-          <input type="text" id="horario" placeholder="Ej: Lun-Vie 8:00-18:00">
-          <p class="form-hint">Opcional: Ayuda a otros usuarios a saber cuándo está abierto</p>
+          <label for="editHorario">Horario</label>
+          <input type="text" id="editHorario">
         </div>
 
         <div class="form-group">
-          <label for="descripcion">Descripción</label>
-          <textarea id="descripcion" placeholder="Describe qué materiales reciben, servicios adicionales, etc."></textarea>
-          <p class="form-hint">Opcional: Información adicional útil para la comunidad</p>
+          <label for="editDescripcion">Descripción</label>
+          <textarea id="editDescripcion"></textarea>
         </div>
 
+        <!-- Botones: Cancelar (cierra modal) y Guardar (envía actualización) -->
         <div class="form-actions">
-          <button type="button" class="btn-cancel" id="cancelBtn">Cancelar</button>
-          <button type="submit" class="btn-submit">✓ Agregar punto</button>
+          <button type="button" class="btn-cancel" id="cancelEditarBtn">Cancelar</button>
+          <button type="submit" class="btn-submit">Guardar Cambios</button>
         </div>
       </form>
     </div>
   </div>
 
+  <!--
+    SCRIPTS
+    - navbar.js: Carga la barra de navegación
+    - SweetAlert2: Biblioteca para alertas y confirmaciones
+    - mapa.js: Lógica principal del mapa (carga puntos, filtrado, CRUD)
+  -->
   <script src="js/navbar.js"></script>
-  <script src="js/mapa.js"></script>    <!-- Luego funcionalidad de mapa -->
-
-  
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/mapa.js"></script>
 </body>
+
 </html>

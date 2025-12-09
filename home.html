@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+  PÁGINA PRINCIPAL (HOME)
+  Página de aterrizaje del sitio Mapa Ecológico que muestra:
+  - Hero section con llamado a la acción
+  - Carrusel de categorías con loop infinito
+  - Sección de misión/objetivo del proyecto
+  - Grid de características (features) con enlaces a secciones
+  - Pasos de cómo funciona la plataforma
+  - Footer con información y enlaces
+-->
+
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cal-Recycle</title>
+
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Hojas de estilo CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/loopcarusel.css">
+    <!-- IMPORTANTE: responsive.css debe ir al final para sobrescribir estilos anteriores -->
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <!--
+      BARRA DE NAVEGACIÓN
+      Contenedor donde se inyecta navbar.html mediante JavaScript.
+      El script navbar.js carga el contenido dinámicamente.
+    -->
+    <div id="navbar-container"></div>
+
+    <!--
+      SECCIÓN HERO
+      Banner principal de la página con mensaje de bienvenida
+      y botón de llamado a la acción que enlaza a la sección de features.
+    -->
+    <section class="hero">
+        <h1>Descubre los puntos ecológicos cerca de ti y únete al cambio sostenible.</h1>
+        <a href="#features" class="cta-btn">Explorar </a>
+    </section>
+
+    <!--
+      CARRUSEL DE CATEGORÍAS
+      Muestra las categorías de reciclaje en un carrusel con animación de loop infinito.
+      El contenido se genera dinámicamente con JavaScript duplicando los elementos.
+    -->
+    <section class="categories-carousel-section">
+        <h2>Categorías destacadas</h2>
+        <div class="carousel-container">
+            <!-- El track se llena dinámicamente con JavaScript -->
+            <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+    </section>
+
+    <script>
+        /*
+          JAVASCRIPT - GENERACIÓN DINÁMICA DEL CARRUSEL
+          Este script genera el carrusel de categorías con loop infinito.
+          Las categorías se duplican para crear el efecto de loop continuo.
+        */
+
+        // Array de categorías con sus iconos SVG y nombres
+        const categorias = [
+            { icon: "svg/recycle.svg", nombre: "Plástico" },
+            { icon: "svg/bottle.svg", nombre: "Vidrio" },
+            { icon: "svg/shirt.svg", nombre: "Ropa" },
+            { icon: "svg/droplet.svg", nombre: "Agua" },
+            { icon: "svg/plant.svg", nombre: "Huerto" },
+            { icon: "svg/gear.svg", nombre: "Otros" }
+        ];
+
+        const track = document.getElementById("carouselTrack");
+
+        // Generar elementos HTML para cada categoría
+        track.innerHTML = categorias
+            .map(c => `<div class="category-mini"><div class="category-mini-icon"><img src="${c.icon}" alt="${c.nombre}" width="32" height="32"></div><h4>${c.nombre}</h4></div>`)
+            .join('');
+
+        // Duplicar el contenido para crear el efecto de loop infinito
+        track.innerHTML += track.innerHTML;
+
+    </script>
+    <!--
+      SECCIÓN DE MISIÓN/OBJETIVO
+      Describe el propósito principal del proyecto Cal-Recycle
+      y su meta de reducción de emisiones.
+    -->
+    <section class="mission">
+        <h2>Nuestra Objetivo</h2>
+        <p>Implementar un sistema web Cal-Recycle que permita a ciudadanos y empresas de Ate monitorizar su huella de
+            carbono y fomentar prácticas de reciclaje sostenibles, reduciendo en un 20% las emisiones de gases de efecto
+            invernadero relacionadas con residuos sólidos en el primer año de implementación.
+        </p>
+    </section>
+
+    <!--
+      SECCIÓN DE CARACTERÍSTICAS (FEATURES)
+      Grid responsive que muestra las principales funcionalidades del sitio.
+      Cada tarjeta contiene un icono, título, descripción y enlace a la sección correspondiente.
+    -->
+    <section class="features" id="features">
+        <div class="features-grid">
+            <!-- Feature 1: Mapa ecológico -->
+            <div class="feature">
+                <div class="feature-icon"><img src="svg/map.svg" alt="Mapa" width="48" height="48"></div>
+                <h3>Mapa ecológico</h3>
+                <p>Encuentra puntos de reciclaje cercanos.</p>
+                <a href="mapa.html" class="feature-link">Explorar mapa →</a>
+            </div>
+
+            <!-- Feature 2: Categorías de reciclaje -->
+            <div class="feature">
+                <div class="feature-icon"><img src="svg/shapes.svg" alt="Categorías" width="48" height="48"></div>
+                <h3>Categorías de reciclaje</h3>
+                <p>Clasifica materiales reciclables.</p>
+                <a href="categorias.html" class="feature-link">Ver categorías →</a>
+            </div>
+
+            <!-- Feature 3: Reseñas de usuarios -->
+            <div class="feature">
+                <div class="feature-icon"><img src="svg/star.svg" alt="Reseñas" width="48" height="48"></div>
+                <h3>Reseñas de usuarios</h3>
+                <p>Lee opiniones de otros usuarios.</p>
+                <a href="reseñas.html" class="feature-link">Leer reseñas →</a>
+            </div>
+
+            <!-- Feature 4: Perfil ecológico -->
+            <div class="feature">
+                <div class="feature-icon"><img src="svg/user.svg" alt="Perfil" width="48" height="48"></div>
+                <h3>Tu perfil ecológico</h3>
+                <p>Gestiona tu impacto ambiental.</p>
+                <a href="perfil.html" class="feature-link">Ir a mi perfil →</a>
+            </div>
+
+            <!-- Feature 5: Calculadora de huella de carbono -->
+            <div class="feature">
+                <div class="feature-icon"><img src="svg/plant.svg" alt="Calculadora" width="48" height="48"></div>
+                <h3>Calculadora de huella de carbono</h3>
+                <p>Calcula tu huella de carbono</p>
+                <a href="calcular.html" class="feature-link">Ir a calcular →</a>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      SECCIÓN CÓMO FUNCIONA
+      Muestra los 5 pasos principales para usar la plataforma.
+      Cada paso tiene un icono, número, título y descripción.
+    -->
+    <section class="how-it-works">
+        <h2>¿Cómo funciona?</h2>
+        <div class="steps">
+            <!-- Paso 1: Registro -->
+            <div class="step">
+                <div class="step-icon"><img src="svg/user.svg" alt="Usuario" width="56" height="56"></div>
+                <h3>1. Regístrate</h3>
+                <p>Crea tu perfil para unirte a la comunidad.</p>
+            </div>
+
+            <!-- Paso 2: Encontrar puntos -->
+            <div class="step">
+                <div class="step-icon"><img src="svg/pin.svg" alt="Ubicación" width="56" height="56"></div>
+                <h3>2. Encuentra puntos</h3>
+                <p>Usa nuestro mapa interactivo para localizar puntos.</p>
+            </div>
+
+            <!-- Paso 3: Compartir reseñas -->
+            <div class="step">
+                <div class="step-icon"><img src="svg/chat.svg" alt="Chat" width="56" height="56"></div>
+                <h3>3. Comparte reseñas</h3>
+                <p>Ayuda a otros con tus opiniones y fotos.</p>
+            </div>
+
+            <!-- Paso 4: Calcular huella -->
+            <div class="step">
+                <div class="step-icon"><img src="svg/plant.svg" alt="Planta" width="56" height="56"></div>
+                <h3>4. Calcula tu huella</h3>
+                <p>Mide tu impacto ambiental y descubre cómo reducirlo.</p>
+            </div>
+
+            <!-- Paso 5: Cuidar el planeta -->
+            <div class="step">
+                <div class="step-icon"><img src="svg/globe.svg" alt="Planeta" width="56" height="56"></div>
+                <h3>5. Cuida el planeta</h3>
+                <p>Cada gesto cuenta para un futuro más verde.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!--
+      FOOTER
+      Pie de página con información de la marca, enlaces de navegación,
+      enlaces de comunidad, redes sociales y mensaje de cierre.
+    -->
+    <footer>
+        <div class="footer-content">
+            <!-- Columna 1: Marca y copyright -->
+            <div>
+                <div class="footer-brand">
+                    <div class="logo-icon"><img src="svg/leaf.svg" alt="Cal-Recycle" width="28" height="28"></div>
+                    <span>Cal-Recycle</span>
+                </div>
+                <p style="color: #a0aec0; margin-top: 1rem;">2025 - Cal-Recycle</p>
+            </div>
+
+            <!-- Columna 2: Enlaces de navegación -->
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <a href="home.html">Inicio</a>
+                <a href="mapa.html">Mapa</a>
+                <a href="categorias.html">Categorías</a>
+            </div>
+
+            <!-- Columna 3: Enlaces de comunidad -->
+            <div class="footer-links">
+                <h4>Comunidad</h4>
+                <a href="reseñas.html">Reseñas</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+
+            <!-- Columna 4: Redes sociales -->
+            <div class="footer-links">
+                <h4>Síguenos</h4>
+                <div class="social-links">
+                    <div class="social-icon">f</div>
+                    <div class="social-icon"><img src="svg/globe.svg" alt="Twitter" width="20" height="20"></div>
+                    <div class="social-icon"><img src="svg/globe.svg" alt="Instagram" width="20" height="20"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensaje de cierre del footer -->
+        <div class="footer-bottom">
+            <p>Construyendo un futuro más sostenible juntos <img src="svg/plant.svg" alt="" width="20" height="20"
+                    style="display: inline-block; vertical-align: middle;"></p>
+        </div>
+    </footer>
+
+    <!-- Script para cargar la barra de navegación dinámicamente -->
+    <script src="js/navbar.js"></script>
+</body>
+
+</html>

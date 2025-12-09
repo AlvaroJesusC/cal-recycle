@@ -14,4 +14,3 @@ function getConnection() {
         die(json_encode(['success' => false, 'mensaje' => 'Error de conexión']));
     }
 }
-?>

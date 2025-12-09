@@ -1,2 +1,1 @@
-para xammp
-funciona el login
+a

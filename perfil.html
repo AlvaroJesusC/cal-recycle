@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+  PÁGINA DE PERFIL DE USUARIO
+  Permite ver y editar la información del perfil del usuario autenticado.
+  
+  Modos de visualización:
+  - Modo Lectura: Muestra la información del usuario (nombre, email, descripción)
+  - Modo Edición: Formulario para modificar nombre, apellidos y descripción
+  
+  Funcionalidades:
+  - Carga de datos desde la API (usuario.php)
+  - Validación de formulario
+  - Actualización de perfil con petición PUT
+  - Avatar con inicial del nombre
+-->
+
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil</title>
+
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Hojas de estilo CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <!--
+      BARRA DE NAVEGACIÓN
+      Se carga dinámicamente mediante navbar.js
+    -->
+    <div id="navbar-container"></div>
+
+    <!--
+      TARJETA DE PERFIL
+      Contenedor principal que alterna entre modo lectura y modo edición.
+      La clase 'perfil-card' proporciona el estilo de tarjeta centrada.
+    -->
+    <div class="perfil-card" id="perfilCard">
+        <!--
+          MODO LECTURA
+          Vista por defecto que muestra la información del usuario.
+          Los datos se cargan dinámicamente desde la API al cargar la página.
+        -->
+        <div id="modoLectura" class="perfil-content">
+            <!-- Header del perfil con avatar circular -->
+            <div class="perfil-header">
+                <!--
+                  Avatar con inicial del nombre
+                  La inicial se actualiza dinámicamente con JavaScript
+                -->
+                <div class="perfil-avatar">
+                    <span id="avatarInicial">U</span>
+                </div>
+                <h3 class="perfil-titulo">Mi Perfil</h3>
+            </div>
+
+            <!--
+              INFORMACIÓN DEL USUARIO
+              Muestra nombre, email y descripción en modo solo lectura
+            -->
+            <div class="perfil-info">
+                <!-- Campo: Nombre completo -->
+                <div class="info-item">
+                    <label>Nombre Completo</label>
+                    <p id="nombreCompleto">Cargando...</p>
+                </div>
+
+                <!-- Campo: Email (no editable) -->
+                <div class="info-item">
+                    <label>Email</label>
+                    <p id="emailUsuario">-</p>
+                </div>
+
+                <!-- Campo: Descripción personal -->
+                <div class="info-item">
+                    <label>Descripción</label>
+                    <p id="descripcionUsuario" class="descripcion-text">Sin descripción</p>
+                </div>
+            </div>
+
+            <!-- Botón para activar el modo edición -->
+            <button onclick="activarModoEdicion()" class="btn-editar">
+                Editar Perfil
+            </button>
+        </div>
+
+        <!--
+          MODO EDICIÓN
+          Formulario para modificar la información del perfil.
+          Inicialmente oculto (style="display: none;")
+          Se muestra al hacer clic en "Editar Perfil"
+        -->
+        <div id="modoEdicion" class="perfil-content" style="display: none;">
+            <div class="perfil-header">
+                <h3 class="perfil-titulo">Editar Perfil</h3>
+            </div>
+
+            <!--
+              FORMULARIO DE EDICIÓN
+              Permite modificar: nombre, apellidos y descripción.
+              El email NO es modificable por seguridad.
+            -->
+            <form id="formEditarPerfil" class="perfil-form">
+                <!-- Campo: Nombre (obligatorio, mínimo 2 caracteres) -->
+                <div class="form-group">
+                    <label for="editNombre">Nombre *</label>
+                    <input type="text" id="editNombre" class="form-input" required minlength="2">
+                    <span class="error-message" id="errorNombre"></span>
+                </div>
+
+                <!-- Campo: Apellidos (obligatorio, mínimo 2 caracteres) -->
+                <div class="form-group">
+                    <label for="editApellidos">Apellidos *</label>
+                    <input type="text" id="editApellidos" class="form-input" required minlength="2">
+                    <span class="error-message" id="errorApellidos"></span>
+                </div>
+
+                <!--
+                  Campo: Email (solo lectura)
+                  Se muestra pero está deshabilitado para evitar cambios
+                -->
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" class="form-input" disabled>
+                    <small class="help-text">El email no puede modificarse</small>
+                </div>
+
+                <!-- Campo: Descripción (opcional, máximo 500 caracteres) -->
+                <div class="form-group">
+                    <label for="editDescripcion">Descripción</label>
+                    <textarea id="editDescripcion" class="form-textarea" maxlength="500" rows="4"
+                        placeholder="Cuéntanos un poco sobre ti..."></textarea>
+                    <!-- Contador de caracteres dinámico -->
+                    <small class="char-count">
+                        <span id="charCount">0</span>/500 caracteres
+                    </small>
+                    <span class="error-message" id="errorDescripcion"></span>
+                </div>
+
+                <!--
+                  BOTONES DE ACCIÓN
+                  - Cancelar: Vuelve al modo lectura sin guardar cambios
+                  - Guardar: Envía los datos al servidor (petición PUT)
+                -->
+                <div class="form-actions">
+                    <button type="button" onclick="cancelarEdicion()" class="btn-cancelar">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-guardar" id="btnGuardar">
+                        Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!--
+          OVERLAY DE CARGA
+          Se muestra mientras se envía/recibe información del servidor
+        -->
+        <div id="loadingPerfil" class="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!--
+      NOTIFICACIÓN
+      Elemento para mostrar mensajes de éxito o error (manejado por JavaScript)
+    -->
+    <div id="notificacion" class="notificacion"></div>
+
+    <!--
+      SCRIPTS
+      - navbar.js: Carga la barra de navegación
+      - perfil.js: Maneja la lógica de carga, edición y guardado del perfil
+    -->
+    <script src="js/navbar.js"></script>
+    <script src="js/perfil.js"></script>
+</body>
+
+</html>

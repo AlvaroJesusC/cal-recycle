@@ -1,98 +1,130 @@
 <!DOCTYPE html>
 <html lang="es">
+<!--
+  PÁGINA DE CATEGORÍAS DE RECICLAJE
+  Muestra un grid de tarjetas con las diferentes categorías de materiales reciclables.
+  Cada tarjeta incluye un icono SVG, título y descripción breve del tipo de reciclaje.
+  
+  Categorías incluidas:
+  - Plástico, Papel, Pilas, Compost
+  - Agua, Energía, Electrónicos
+  - Vidrio, Textiles
+-->
+
 <head>
+  <!-- Configuración básica del documento -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Categorías - Cal-Recycle</title>
+
+  <!-- Fuentes de Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Hojas de estilo CSS -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/categorias.css">
-  
+  <link rel="stylesheet" href="css/responsive.css">
+
 </head>
-</head>
+
 <body>
-  <!-- Navbar se carga automáticamente -->
+  <!--
+    BARRA DE NAVEGACIÓN
+    Se carga dinámicamente mediante navbar.js
+  -->
   <div id="navbar-container"></div>
 
+  <!-- Contenedor principal de categorías -->
   <div class="categories-container">
+    <!--
+      ENCABEZADO DE PÁGINA
+      Título y descripción general de la funcionalidad de categorías
+    -->
     <div class="categories-header">
       <h1>Categorías de Puntos Ecológicos</h1>
       <p>Encuentra y comparte lugares para reciclar y cuidar nuestro planeta.</p>
     </div>
 
+    <!--
+      GRID DE TARJETAS DE CATEGORÍAS
+      Grid responsive que muestra 9 categorías diferentes de reciclaje.
+      Cada tarjeta contiene un icono, título y descripción.
+    -->
     <div class="categories-grid">
-      <!-- Plástico -->
+      <!-- Categoría 1: Plástico -->
       <div class="category-card">
-        <div class="category-icon">♻️</div>
+        <div class="category-icon"><img src="svg/recycle.svg" alt="Plástico" width="48" height="48"></div>
         <h3>Plástico</h3>
         <p>Recicla botellas, envases y otros plásticos.</p>
       </div>
 
-      <!-- Papel -->
+      <!-- Categoría 2: Papel y Cartón -->
       <div class="category-card">
-        <div class="category-icon">📄</div>
+        <div class="category-icon"><img src="svg/paper.svg" alt="Papel" width="48" height="48"></div>
         <h3>Papel</h3>
         <p>Dona o recicla papel, cartón y periódicos.</p>
       </div>
 
-      <!-- Pilas -->
+      <!-- Categoría 3: Pilas y Baterías -->
       <div class="category-card">
-        <div class="category-icon">🔋</div>
+        <div class="category-icon"><img src="svg/battery.svg" alt="Pilas" width="48" height="48"></div>
         <h3>Pilas</h3>
         <p>Deposita pilas usadas para su correcto tratamiento.</p>
       </div>
 
-      <!-- Compost -->
+      <!-- Categoría 4: Compost Orgánico -->
       <div class="category-card">
-        <div class="category-icon">🍃</div>
+        <div class="category-icon"><img src="svg/compost.svg" alt="Compost" width="48" height="48"></div>
         <h3>Compost</h3>
         <p>Crea abono orgánico con restos de comida y jardín.</p>
       </div>
 
-      <!-- Agua -->
+      <!-- Categoría 5: Agua Potable -->
       <div class="category-card">
-        <div class="category-icon">💧</div>
+        <div class="category-icon"><img src="svg/droplet.svg" alt="Agua" width="48" height="48"></div>
         <h3>Agua</h3>
         <p>Encuentra puntos de recarga de agua potable.</p>
       </div>
 
-      <!-- Energía -->
+      <!-- Categoría 6: Energía Renovable -->
       <div class="category-card">
-        <div class="category-icon">💡</div>
+        <div class="category-icon"><img src="svg/lightbulb.svg" alt="Energía" width="48" height="48"></div>
         <h3>Energía</h3>
         <p>Descubre opciones de energía renovable y sostenible.</p>
       </div>
 
-      <!-- Electrónicos -->
+      <!-- Categoría 7: Electrónicos -->
       <div class="category-card">
-        <div class="category-icon">📱</div>
+        <div class="category-icon"><img src="svg/phone.svg" alt="Electrónicos" width="48" height="48"></div>
         <h3>Electrónicos</h3>
         <p>Recicla dispositivos electrónicos y componentes.</p>
       </div>
 
-      <!-- Vidrio -->
+      <!-- Categoría 8: Vidrio -->
       <div class="category-card">
-        <div class="category-icon">🍾</div>
+        <div class="category-icon"><img src="svg/bottle.svg" alt="Vidrio" width="48" height="48"></div>
         <h3>Vidrio</h3>
         <p>Deposita botellas y envases de vidrio.</p>
       </div>
 
-      <!-- Textiles -->
+      <!-- Categoría 9: Textiles (Ropa) -->
       <div class="category-card">
-        <div class="category-icon">👕</div>
+        <div class="category-icon"><img src="svg/shirt.svg" alt="Textiles" width="48" height="48"></div>
         <h3>Textiles</h3>
         <p>Dona o recicla ropa y textiles usados.</p>
       </div>
     </div>
   </div>
 
+  <!-- Footer simple con copyright -->
   <div class="categories-footer">
     <p>2025 - Cal-Recycle</p>
   </div>
 
-  <!-- Scripts -->
+  <!-- Script para cargar la barra de navegación -->
   <script src="js/navbar.js"></script>
 </body>
+
 </html>

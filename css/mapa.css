@@ -1,326 +1,600 @@
-body {
-      margin: 0;
-      overflow: hidden;
-    }
-    
-    .map-page {
-      margin-top: 70px;
-      height: calc(100vh - 70px);
-      display: flex;
-    }
-    
-    .sidebar {
-      width: 500px;
-      background-color: #ffffff;
-      padding: 2rem;
-      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
-      overflow-y: auto;
-    }
-    
-    .sidebar h5 {
-      font-weight: 700;
-      font-size: 1.3rem;
-      margin-bottom: 1.5rem;
-      color: #1a1a1a;
-    }
-    
-    .filter-group {
-      margin-bottom: 1.5rem;
-    }
-    
-    .filter-group label {
-      display: block;
-      font-weight: 600;
-      color: #4a5568;
-      margin-bottom: 0.5rem;
-      font-size: 0.9rem;
-    }
-    
-    .filter-group select {
-      width: 100%;
-      padding: 0.75rem;
-      border: 2px solid #e2e8f0;
-      border-radius: 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      color: #1a1a1a;
-      transition: all 0.3s ease;
-      background-color: white;
-    }
-    
-    .filter-group select:focus {
-      outline: none;
-      border-color: #00d4aa;
-    }
-    
-    .filter-btn {
-      width: 100%;
-      padding: 0.875rem;
-      background: linear-gradient(135deg, #00d4aa, #00a887);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      margin-top: 1rem;
-    }
-    
-    .filter-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(0, 212, 170, 0.3);
-    }
-    
-    .map-container {
-      flex: 1;
-      position: relative;
-      background-color: #f8fafc;
-    }
-    
-    .map-container iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-    
-    .add-point-btn {
-      position: absolute;
-      bottom: 30px;
-      right: 30px;
-      padding: 1rem 2rem;
-      background: linear-gradient(135deg, #00d4aa, #00a887);
-      color: white;
-      border: none;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(0, 212, 170, 0.4);
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    
-    .add-point-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 40px rgba(0, 212, 170, 0.5);
-    }
-    
-    .stats-box {
-      background: linear-gradient(135deg, #e6fff9, #ccfff0);
-      padding: 1.5rem;
-      border-radius: 12px;
-      margin-top: 2rem;
-    }
-    
-    .stats-box h6 {
-      font-weight: 600;
-      color: #1a1a1a;
-      margin-bottom: 0.5rem;
-    }
-    
-    .stats-box p {
-      color: #00a887;
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 0;
-    }
+/* ========================================
+   MAPA.CSS - Sistema de Puntos Ecológicos
+   ======================================== */
 
-    /* MODAL STYLES */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(5px);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
-      animation: fadeIn 0.3s ease;
-    }
+/* ==========================================
+   VARIABLES GLOBALES
+   Colores, sombras y radios reutilizables
+   ========================================== */
+:root {
+  /* Colores principales */
+  --primary: #00d4aa;           /* Color verde agua principal */
+  --primary-dark: #00a887;      /* Versión oscura para hover */
+  --white: white;
+  
+  /* Escala de grises */
+  --gray-50: #f8fafc;           /* Fondo claro */
+  --gray-100: #f1f5f9;          /* Hover suave */
+  --gray-200: #e2e8f0;          /* Bordes */
+  --gray-300: #cbd5e1;          /* Bordes hover */
+  --gray-400: #94a3b8;          /* Texto deshabilitado */
+  --gray-500: #64748b;          /* Texto secundario */
+  --gray-600: #4a5568;          /* Texto normal */
+  --gray-900: #1a1a1a;          /* Texto principal */
+  
+  /* Colores de acción */
+  --blue: #3b82f6;              /* Editar */
+  --blue-dark: #2563eb;         /* Editar hover */
+  --red: #ef4444;               /* Eliminar */
+  --red-dark: #dc2626;          /* Eliminar hover */
+  --green: #27ae60;             /* Ver en mapa */
+  --green-dark: #1e8b4d;        /* Ver en mapa hover */
+  
+  /* Radios de borde */
+  --radius: 8px;                /* Botones y campos */
+  --radius-lg: 12px;            /* Tarjetas */
+  
+  /* Sombras predefinidas */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);           /* Tarjetas en reposo */
+  --shadow-md: 0 6px 20px rgba(0,212,170,0.15);      /* Tarjetas hover */
+  --shadow-lg: 0 10px 25px rgba(0,212,170,0.3);      /* Botones activos */
+  --shadow-xl: 0 20px 60px rgba(0,0,0,0.3);          /* Modal */
+}
 
-    .modal-overlay.active {
-      display: flex;
-    }
+/* ==========================================
+   BASE
+   Estilos generales del body y layout
+   ========================================== */
+body { 
+  margin: 0; 
+  overflow: hidden;                /* Evita scroll doble */
+  font-family: 'Inter', sans-serif; 
+}
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+.map-page { 
+  margin-top: 70px;                /* Espacio para navbar fija */
+  height: calc(100vh - 70px);      /* Altura completa menos navbar */
+  display: flex;                   /* Sidebar + Mapa en fila */
+}
 
-    @keyframes slideUp {
-      from { 
-        transform: translateY(50px);
-        opacity: 0;
-      }
-      to { 
-        transform: translateY(0);
-        opacity: 1;
-      }
-    }
+/* ==========================================
+   TARJETAS - ESTRUCTURA BASE
+   Sistema de layout para tarjetas flexibles
+   ========================================== */
+.tarjeta-fija { 
+  display: flex; 
+  flex-direction: column;          /* Header arriba, footer abajo */
+  justify-content: space-between;  /* Distribuye espacio */
+  height: 100%; 
+}
 
-    .modal-content {
-      background: white;
-      border-radius: 20px;
-      padding: 2.5rem;
-      max-width: 500px;
-      width: 90%;
-      max-height: 85vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-      animation: slideUp 0.3s ease;
-      position: relative;
-    }
+.tarjeta-superior { 
+  flex-grow: 1;                    /* Crece para ocupar espacio disponible */
+}
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
+/* ==========================================
+   SIDEBAR
+   Panel lateral con lista de puntos
+   ========================================== */
+.sidebar-nueva { 
+  width: 650px;                    /* Ancho fijo del sidebar */
+  background: var(--gray-50);      /* Fondo gris claro */
+  display: flex; 
+  flex-direction: column;          /* Header + Filtros + Lista */
+  box-shadow: 2px 0 15px rgba(0,0,0,0.08);  /* Sombra derecha */
+}
 
-    .modal-header h2 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin: 0;
-    }
+/* Header del sidebar con título y botón agregar */
+.sidebar-header { 
+  background: var(--white); 
+  padding: 1.5rem; 
+  display: flex; 
+  justify-content: space-between;  /* Título izq, botón der */
+  align-items: center; 
+  border-bottom: 2px solid var(--gray-200); 
+}
 
-    .close-modal {
-      width: 35px;
-      height: 35px;
-      border-radius: 50%;
-      border: none;
-      background: #f1f5f9;
-      color: #64748b;
-      font-size: 1.5rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+.sidebar-header h2 { 
+  font-size: 1.4rem; 
+  font-weight: 700; 
+  color: var(--gray-900); 
+  margin: 0; 
+}
 
-    .close-modal:hover {
-      background: #fee;
-      color: #ef4444;
-      transform: rotate(90deg);
-    }
+/* ==========================================
+   BOTONES - ESTILOS BASE
+   Propiedades compartidas por todos los botones
+   ========================================== */
+button { 
+  border: none; 
+  cursor: pointer; 
+  transition: all 0.2s ease;       /* Transición suave en hover */
+  font-weight: 600; 
+}
 
-    .form-group {
-      margin-bottom: 1.5rem;
-    }
+/* Botones con gradiente verde (Agregar y Submit) */
+.btn-add-mini, .btn-submit { 
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark)); 
+  color: var(--white); 
+  border-radius: var(--radius); 
+}
 
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      color: #4a5568;
-      margin-bottom: 0.5rem;
-      font-size: 0.9rem;
-    }
+.btn-add-mini { 
+  padding: 0.6rem 1.2rem; 
+  font-size: 0.9rem; 
+}
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.875rem;
-      border: 2px solid #e2e8f0;
-      border-radius: 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      transition: all 0.3s ease;
-    }
+.btn-submit { 
+  flex: 2;                         /* Ocupa el doble que el botón cancelar */
+  padding: 0.875rem; 
+  border-radius: 10px; 
+}
 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: #00d4aa;
-      box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
-    }
+/* Efecto hover: levanta y agrega sombra */
+.btn-add-mini:hover, .btn-submit:hover { 
+  transform: translateY(-2px); 
+  box-shadow: var(--shadow-lg); 
+}
 
-    .form-group textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
+/* Botones de acción en tarjetas (Editar y Eliminar) */
+.btn-edit, .btn-delete { 
+  padding: 6px 8px; 
+  border-radius: 6px; 
+  display: inline-flex;            /* Para centrar íconos */
+  align-items: center; 
+  justify-content: center; 
+}
 
-    .form-actions {
-      display: flex;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
+/* Botón Editar - Azul */
+.btn-edit { 
+  background: var(--blue); 
+}
 
-    .btn-cancel {
-      flex: 1;
-      padding: 0.875rem;
-      border: 2px solid #e2e8f0;
-      background: white;
-      color: #64748b;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
+.btn-edit:hover { 
+  background: var(--blue-dark); 
+  transform: scale(1.05);          /* Crece ligeramente */
+}
 
-    .btn-cancel:hover {
-      border-color: #cbd5e1;
-      background: #f8fafc;
-    }
+/* Botón Eliminar - Rojo */
+.btn-delete { 
+  background: var(--red); 
+}
 
-    .btn-submit {
-      flex: 2;
-      padding: 0.875rem;
-      background: linear-gradient(135deg, #00d4aa, #00a887);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
+.btn-delete:hover { 
+  background: var(--red-dark); 
+  transform: scale(1.05); 
+}
 
-    .btn-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(0, 212, 170, 0.3);
-    }
+/* Botón Cancelar en modal */
+.btn-cancel { 
+  flex: 1;                         /* Ocupa la mitad que submit */
+  padding: 0.875rem; 
+  border: 2px solid var(--gray-200); 
+  background: var(--white); 
+  color: var(--gray-500); 
+  border-radius: 10px; 
+}
 
-    .form-hint {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      margin-top: 0.25rem;
-    }
+.btn-cancel:hover { 
+  border-color: var(--gray-300); 
+  background: var(--gray-50); 
+}
 
-    @media (max-width: 768px) {
-      .map-page {
-        flex-direction: column;
-      }
-      
-      .sidebar {
-        width: 100%;
-        height: auto;
-        max-height: 40vh;
-      }
-      
-      .add-point-btn {
-        bottom: 15px;
-        right: 15px;
-        padding: 0.75rem 1.5rem;
-        font-size: 0.9rem;
-      }
+/* Botones para ver en mapa */
+.btn-ver-mapa, .btn-map { 
+  padding: 0.6rem; 
+  color: var(--white); 
+  border-radius: var(--radius); 
+  font-size: 0.85rem; 
+}
 
-      .modal-content {
-        padding: 2rem;
-        max-width: 95%;
-      }
+/* Ver en mapa - Verde agua */
+.btn-ver-mapa { 
+  flex: 1;                         /* Ocupa todo el ancho disponible */
+  background: var(--primary); 
+}
 
-      .modal-header h2 {
-        font-size: 1.5rem;
-      }
-    }
+.btn-ver-mapa:hover { 
+  background: var(--primary-dark); 
+}
+
+/* Botón mapa alternativo - Verde */
+.btn-map { 
+  background: var(--green); 
+}
+
+.btn-map:hover { 
+  background: var(--green-dark); 
+}
+
+/* Botón Filtrar */
+.btn-filtrar { 
+  padding: 0.65rem 1rem; 
+  background: var(--primary); 
+  color: var(--white); 
+  border-radius: var(--radius); 
+  font-size: 1rem; 
+}
+
+.btn-filtrar:hover { 
+  background: var(--primary-dark); 
+  transform: scale(1.05); 
+}
+
+/* ==========================================
+   FILTROS
+   Sistema de filtrado de puntos ecológicos
+   ========================================== */
+.filtros-compactos { 
+  background: var(--white); 
+  padding: 1rem 1.5rem; 
+  border-bottom: 1px solid var(--gray-200); 
+}
+
+.filter-row { 
+  display: flex; 
+  gap: 0.5rem;                     /* Espacio entre selectores */
+}
+
+.filter-select { 
+  flex: 1;                         /* Todos los selectores miden igual */
+  padding: 0.65rem; 
+  border: 2px solid var(--gray-200); 
+  border-radius: var(--radius); 
+  font-family: 'Inter', sans-serif; 
+  font-size: 0.85rem; 
+  color: var(--gray-900); 
+  background: var(--white); 
+  cursor: pointer; 
+}
+
+.filter-select:focus { 
+  outline: none; 
+  border-color: var(--primary);    /* Borde verde al hacer foco */
+}
+
+/* ==========================================
+   CONTADOR
+   Muestra cantidad de puntos encontrados
+   ========================================== */
+.contador-mini { 
+  background: var(--white); 
+  padding: 0.75rem 1.5rem; 
+  border-bottom: 1px solid var(--gray-200); 
+  text-align: center; 
+  font-weight: 600; 
+  color: var(--primary-dark);      /* Texto verde oscuro */
+  font-size: 0.95rem; 
+}
+
+/* ==========================================
+   LISTA DE TARJETAS
+   Grid de 2 columnas con puntos ecológicos
+   ========================================== */
+.lista-tarjetas { 
+  flex: 1;                         /* Ocupa todo el espacio disponible */
+  overflow-y: auto;                /* Scroll vertical si es necesario */
+  display: grid; 
+  grid-template-columns: repeat(2, 1fr);  /* 2 columnas iguales */
+  gap: 1rem;                       /* Espacio entre tarjetas */
+  padding: 1rem; 
+}
+
+/* Estados de carga y vacío */
+.loading, .no-puntos { 
+  text-align: center; 
+  color: var(--gray-400); 
+  padding: 3rem 1rem; 
+}
+
+.loading { 
+  font-style: italic;              /* Texto en cursiva */
+}
+
+.no-puntos { 
+  background: var(--white); 
+  border-radius: var(--radius-lg); 
+  padding: 3rem 1.5rem; 
+  margin: 1rem 0; 
+}
+
+/* ==========================================
+   TARJETAS DE PUNTOS
+   Card individual de cada punto ecológico
+   ========================================== */
+.tarjeta-punto, .point-card { 
+  background: var(--white); 
+  border-radius: var(--radius-lg); 
+  padding: 1.5rem; 
+  box-shadow: var(--shadow-sm);           /* Sombra sutil */
+  cursor: pointer; 
+  border-left: 4px solid var(--primary);  /* Borde izquierdo verde */
+  display: flex; 
+  flex-direction: column;                 /* Layout vertical */
+  transition: all 0.3s ease; 
+}
+
+.tarjeta-punto { 
+  margin-bottom: 1rem; 
+}
+
+/* Efecto hover: levanta y aumenta sombra */
+.tarjeta-punto:hover { 
+  transform: translateY(-3px); 
+  box-shadow: var(--shadow-md); 
+}
+
+/* Header de la tarjeta: ícono + info */
+.tarjeta-header { 
+  display: flex; 
+  align-items: flex-start; 
+  gap: 0.75rem; 
+  margin-bottom: 1rem; 
+}
+
+.tarjeta-icono { 
+  font-size: 2rem;                 /* Emoji grande */
+  line-height: 1; 
+}
+
+.tarjeta-info { 
+  flex: 1;                         /* Ocupa espacio restante */
+}
+
+/* Nombre del punto ecológico */
+.tarjeta-nombre { 
+  font-size: 1.1rem; 
+  font-weight: 700; 
+  color: var(--gray-900); 
+  margin: 0 0 0.5rem 0; 
+}
+
+/* Badge de categoría */
+.tarjeta-categoria { 
+  display: inline-block; 
+  background: #e6fff9;             /* Verde agua muy claro */
+  color: var(--primary-dark); 
+  padding: 0.25rem 0.75rem; 
+  border-radius: 6px; 
+  font-size: 0.75rem; 
+  font-weight: 600; 
+}
+
+/* Sección de detalles (distrito, dirección, etc) */
+.tarjeta-detalles { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 0.5rem; 
+  margin-bottom: 1rem; 
+}
+
+.tarjeta-detalle { 
+  display: flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+  font-size: 0.9rem; 
+  color: var(--gray-500); 
+}
+
+.tarjeta-detalle strong { 
+  color: var(--gray-600); 
+  min-width: 70px;                 /* Alinea labels verticalmente */
+}
+
+/* Descripción del punto (truncada a 2 líneas) */
+.tarjeta-descripcion, .point-description { 
+  font-size: 0.85rem; 
+  color: var(--gray-500); 
+  line-height: 1.5; 
+  margin-bottom: 1rem; 
+}
+
+.tarjeta-descripcion { 
+  margin-top: 8px; 
+  font-size: 14px; 
+  line-height: 1.3; 
+  display: -webkit-box;            /* Necesario para truncar */
+  -webkit-line-clamp: 2;           /* Máximo 2 líneas */
+  -webkit-box-orient: vertical; 
+  overflow: hidden;                /* Oculta texto extra */
+}
+
+.point-description { 
+  flex: 1;                         /* Crece para ocupar espacio */
+  margin-bottom: 10px; 
+}
+
+/* Footer con botones de acción */
+.tarjeta-footer, .point-actions, .tarjeta-actions { 
+  display: flex; 
+  gap: 0.5rem; 
+}
+
+.tarjeta-actions { 
+  gap: 6px; 
+  margin-left: auto;               /* Empuja botones a la derecha */
+}
+
+.point-actions { 
+  justify-content: space-between;  /* Distribuye botones uniformemente */
+  align-items: center; 
+  gap: 8px; 
+  margin-top: 10px; 
+}
+
+.point-actions button { 
+  flex: 1;                         /* Todos los botones miden igual */
+  padding: 8px 0; 
+  border-radius: 6px; 
+  font-size: 13px; 
+}
+
+/* ==========================================
+   MAPA
+   Contenedor del iframe de Google Maps
+   ========================================== */
+.map-container-nueva { 
+  flex: 1;                         /* Ocupa espacio restante */
+  position: relative; 
+  background: #f0f4f8;             /* Fondo mientras carga */
+}
+
+.map-container-nueva iframe { 
+  width: 100%; 
+  height: 100%; 
+  border: none;                    /* Sin borde del iframe */
+}
+
+/* ==========================================
+   MODAL
+   Ventana emergente para agregar/editar puntos
+   ========================================== */
+.modal-overlay { 
+  display: none;                   /* Oculto por defecto */
+  position: fixed;                 /* Cubre toda la pantalla */
+  inset: 0;                        /* top, right, bottom, left: 0 */
+  background: rgba(0,0,0,0.6);     /* Fondo oscuro semi-transparente */
+  backdrop-filter: blur(5px);      /* Efecto blur en el fondo */
+  z-index: 2000;                   /* Por encima de todo */
+  align-items: center; 
+  justify-content: center; 
+}
+
+.modal-overlay.active { 
+  display: flex;                   /* Muestra modal */
+  animation: fadeIn 0.3s ease;     /* Animación de entrada */
+}
+
+/* Animación de fade in */
+@keyframes fadeIn { 
+  from { opacity: 0; } 
+  to { opacity: 1; } 
+}
+
+/* Contenido del modal */
+.modal-content { 
+  background: var(--white); 
+  border-radius: 20px; 
+  padding: 2.5rem; 
+  max-width: 500px; 
+  width: 90%;                      /* Responsive */
+  max-height: 85vh;                /* No excede altura de ventana */
+  overflow-y: auto;                /* Scroll si el contenido es largo */
+  box-shadow: var(--shadow-xl);    /* Sombra dramática */
+  animation: slideUp 0.3s ease;    /* Animación deslizar desde abajo */
+}
+
+/* Animación de deslizar hacia arriba */
+@keyframes slideUp { 
+  from { 
+    transform: translateY(50px);   /* Empieza 50px abajo */
+    opacity: 0; 
+  } 
+  to { 
+    transform: translateY(0);      /* Termina en posición normal */
+    opacity: 1; 
+  } 
+}
+
+/* Header del modal */
+.modal-header { 
+  display: flex; 
+  justify-content: space-between;  /* Título izq, botón cerrar der */
+  align-items: center; 
+  margin-bottom: 2rem; 
+}
+
+.modal-header h2 { 
+  font-size: 1.75rem; 
+  font-weight: 700; 
+  color: var(--gray-900); 
+  margin: 0; 
+}
+
+/* Botón cerrar modal (X) */
+.close-modal { 
+  width: 35px; 
+  height: 35px; 
+  border-radius: 50%;              /* Circular */
+  background: var(--gray-100); 
+  color: var(--gray-500); 
+  font-size: 1.5rem; 
+  transition: all 0.3s ease; 
+}
+
+.close-modal:hover { 
+  background: #fee2e2;             /* Fondo rojo claro */
+  color: var(--red);               /* X roja */
+  transform: rotate(90deg);        /* Gira 90 grados */
+}
+
+/* ==========================================
+   FORMULARIOS
+   Inputs, selects y textareas del modal
+   ========================================== */
+.form-group { 
+  margin-bottom: 1.5rem;           /* Espacio entre campos */
+}
+
+.form-group label { 
+  display: block; 
+  font-weight: 600; 
+  color: var(--gray-600); 
+  margin-bottom: 0.5rem; 
+  font-size: 0.9rem; 
+}
+
+/* Estilos para todos los campos de formulario */
+.form-group input, 
+.form-group select, 
+.form-group textarea { 
+  width: 100%; 
+  padding: 0.875rem; 
+  border: 2px solid var(--gray-200); 
+  border-radius: 10px; 
+  font-family: 'Inter', sans-serif; 
+  font-size: 0.95rem; 
+  transition: all 0.3s ease; 
+}
+
+/* Estado focus: borde verde y sombra */
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus { 
+  outline: none; 
+  border-color: var(--primary); 
+  box-shadow: 0 0 0 3px rgba(0,212,170,0.1);  /* Ring verde claro */
+}
+
+.form-group textarea { 
+  resize: vertical;                /* Solo se puede redimensionar verticalmente */
+  min-height: 100px; 
+}
+
+/* Contenedor de botones del formulario */
+.form-actions { 
+  display: flex; 
+  gap: 1rem;                       /* Espacio entre Cancelar y Guardar */
+  margin-top: 2rem; 
+}
+
+/* ==========================================
+   RESPONSIVE
+   Adaptación a tablets y móviles
+   ========================================== */
+@media (max-width: 1024px) { 
+  .sidebar-nueva { 
+    width: 350px;                  /* Sidebar más angosto en tablets */
+  } 
+}
+
+@media (max-width: 768px) { 
+  .map-page { 
+    flex-direction: column;        /* Sidebar arriba, mapa abajo */
+  } 
+  
+  .sidebar-nueva { 
+    width: 100%;                   /* Sidebar ocupa todo el ancho */
+    max-height: 50vh;              /* Máximo 50% de altura */
+  } 
+}

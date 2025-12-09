@@ -1,24 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <header>
+<!--
+  BARRA DE NAVEGACIÓN REUTILIZABLE
+  Este archivo contiene el header del sitio que se incluye en todas las páginas via JavaScript.
+  Se carga dinámicamente en el div id="navbar-container" mediante js/navbar.js
+-->
+<header>
+    <!-- Logo de la aplicación: icono de hoja + nombre del sitio -->
     <div class="logo">
-        <div class="logo-icon">🌿</div>
+        <div class="logo-icon"><img src="svg/leaf.svg" alt="Cal-Recycle" width="28" height="28"></div>
         <span>Cal-Recycle</span>
     </div>
-    <nav>
-        <a href="index.html" data-page="index">Inicio</a>
+
+    <!--
+      BOTÓN HAMBURGUESA para menú responsive
+      Solo visible en dispositivos móviles. Al hacer clic alterna la visibilidad del menú.
+    -->
+    <button class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!--
+      MENÚ DE NAVEGACIÓN PRINCIPAL
+      Enlaces a las secciones principales del sitio.
+      El atributo data-page se usa para resaltar la página activa.
+    -->
+    <nav id="mainNav">
+        <a href="home.html" data-page="home">Inicio</a>
         <a href="mapa.html" data-page="mapa">Mapa</a>
         <a href="calcular.html" data-page="calcular">Calcular</a>
         <a href="categorias.html" data-page="categorias">Categorías</a>
         <a href="reseñas.html" data-page="reseñas">Reseñas</a>
-        <button class="lang-btn">🌐</button>
     </nav>
+
+    <!--
+      DROPDOWN DE PERFIL DE USUARIO
+      Despliega un menú con opciones:
+      - Ver mi perfil (redirige a perfil.html)
+      - Cerrar sesión (llama a cerrarSesion() en navbar.js)
+    -->
+    <div class="perfil-dropdown">
+        <a href="perfil.html" class="btn-mi-perfil">
+            <span class="perfil-icon"><img src="svg/user.svg" alt="Perfil" width="20" height="20"
+                    style="vertical-align: middle; margin-right: 4px;"></span>
+            Mi Perfil
+        </a>
+        <div class="dropdown-menu">
+            <a href="perfil.html" class="dropdown-item">
+                <span class="item-icon"><img src="svg/eye.svg" alt="Ver" width="18" height="18"></span>
+                Ver mi perfil
+            </a>
+            <a href="index.html" class="dropdown-item logout" onclick="cerrarSesion(); return false;">
+                <span class="item-icon"><img src="svg/logout.svg" alt="Salir" width="18" height="18"></span>
+                Cerrar sesión
+            </a>
+        </div>
+    </div>
 </header>
-</body>
-</html>
